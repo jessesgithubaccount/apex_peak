@@ -1,0 +1,57 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "apexpeak",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-09",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "workers_dev": true,
+  // Both hostnames point at this same Worker. apexsolutions.co.ke is the public site;
+  // admin.apexsolutions.co.ke is the admin dashboard. Both zones must already be on Cloudflare
+  // (Websites) in this account — "wrangler deploy" then creates these Custom Domains for you.
+  "routes": [
+    { "pattern": "apexsolutions.co.ke", "custom_domain": true },
+    { "pattern": "admin.apexsolutions.co.ke", "custom_domain": true }
+  ],
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "none"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "apexsolutions-db",
+      "database_id": "d4834225-d3a8-44b1-9a3c-4c6032df7ea6",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // Cloudflare R2 bucket for uploaded project images and videos.
+  // Create it once with:  npx wrangler r2 bucket create apexsolutions-media
+  "r2_buckets": [
+    {
+      "binding": "MEDIA",
+      "bucket_name": "apexsolutions-media"
+    }
+  ],
+  // Admin sign-in secrets are listed in ADMIN-LOGIN-SETUP.md.
+  "vars": {
+    // The admin subdomain. Change this if you ever rename it; the Worker code falls
+    // back to "admin.apexsolutions.co.ke" if this var is ever removed.
+    "ADMIN_HOST": "admin.apexsolutions.co.ke"
+  },
+  // OPTIONAL: send lead emails with Cloudflare Email Service instead of Resend.
+  // Needs a domain on Cloudflare with Email Sending set up, and the Workers Paid plan (beta).
+  // Uncomment, then set MAIL_FROM (e.g. "ApexSolutions <quotes@yourdomain.com>") and LEADS_NOTIFY_EMAIL.
+  // "send_email": [{ "name": "EMAIL" }],
+  "observability": {
+    "enabled": true
+  },
+  "triggers": {
+    "crons": [
+      "*/15 * * * *"
+    ]
+  }
+}

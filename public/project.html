@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project case study · ApexSolutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0a0b0c;--mut:#5a606b;--line:#e6e8ec;--blue:#1c5ff2;--serif:"Instrument Serif",Georgia,"Times New Roman",serif;--sans:"Inter Tight",Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.nav{padding:22px clamp(20px,3vw,56px);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand{font-weight:800;letter-spacing:-.02em}.brand span{color:var(--blue)}
+.wrap{max-width:1560px;margin:0 auto;padding:clamp(32px,5vw,64px) clamp(20px,3vw,56px) 40px}
+.eyebrow{font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);margin:0}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(56px,11vw,176px);line-height:.95;letter-spacing:-.02em;margin:14px 0 clamp(24px,3vw,40px);overflow-wrap:anywhere}
+.copy{max-width:1180px}
+.copy p{font-size:clamp(17px,1.5vw,22px);line-height:1.6;margin:0 0 18px;white-space:pre-line;font-weight:300}
+.copy p b{font-weight:700}
+.live{display:inline-block;margin:14px 0 6px;font-size:14px;text-transform:uppercase;letter-spacing:.02em;border-bottom:1px solid var(--ink);padding-bottom:2px}
+.sec{margin-top:clamp(48px,6vw,88px)}
+.sec h2{font-size:clamp(30px,4.2vw,58px);font-weight:400;letter-spacing:-.035em;line-height:1.08;margin:0 0 10px}
+.sec .cap{font-size:clamp(16px,1.4vw,20px);margin:0 0 26px;max-width:900px;font-weight:300}
+.frame{border-radius:14px;overflow:hidden;box-shadow:0 18px 50px rgba(10,11,12,.12);border:1px solid var(--line);background:#f3f4f7;max-width:1560px}
+.frame+.frame{margin-top:22px}
+.frame img{display:block;width:100%;height:auto}
+.frame video{display:block;width:100%;max-height:82vh;background:#000}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.grid .frame{margin:0}
+.quote{margin:clamp(48px,6vw,88px) 0 0;background:#f4f6fa;border-radius:18px;padding:clamp(24px,3vw,40px);font-size:clamp(20px,2vw,28px);font-family:var(--serif);max-width:1180px}
+.quote footer{font-family:var(--sans);font-size:14px;color:var(--mut);margin-top:16px}
+.links{display:flex;gap:clamp(20px,3vw,44px);flex-wrap:wrap;margin-top:clamp(40px,5vw,72px)}
+.links a{font-size:15px;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:3px}
+.foot{margin-top:clamp(56px,7vw,100px);border-top:1px solid var(--line);padding:32px 0 8px;color:var(--mut);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:15px}
+.foot a{color:var(--ink)}
+.empty{padding:100px 24px;text-align:center}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.brand{display:inline-flex;align-items:center;gap:10px}.brand svg{flex:none}
+</style>
+</head>
+<body>
+<header class="nav"><a class="brand" href="/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="46 55 305 262" width="36" height="31" aria-hidden="true"><path fill="#1d5ff3" d="M250 97 350 316.5H150z"/><path fill="#0a0b0c" d="M170 72 293.5 316.5H46.5z"/><path fill="#2a2d32" d="M170 72 204.5 140h-69z"/><circle cx="170" cy="73" r="18" fill="#b8ec1e"/></svg><div>APEX<span>SOLUTIONS</span></div></a><a href="/quote">Get a quote ↗</a></header>
+<main id="content" class="wrap"><p>Loading project…</p></main>
+<script>
+const slug=decodeURIComponent(location.pathname.split('/').filter(Boolean).pop()||'');
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const isWebm=u=>String(u).toLowerCase().endsWith('.webm');
+
+/* Projects saved before sections existed still show their screenshots and video. */
+function sectionsOf(p){
+  if(p.sections&&p.sections.length)return p.sections;
+  const out=[];
+  if(p.homeImages?.length)out.push({heading:'A clear first impression',caption:'',type:'image',media:p.homeImages});
+  if(p.serviceImages?.length)out.push({heading:'Products and services',caption:'',type:'image',media:p.serviceImages});
+  if(p.otherImages?.length)out.push({heading:'More pages',caption:'',type:'image',media:p.otherImages});
+  if(p.video)out.push({heading:'See it in action',caption:'',type:'video',media:[p.video]});
+  return out;
+}
+function sectionHTML(s,title){
+  const media=s.media||[];
+  let body='';
+  if(s.type==='video'){
+    body=media.map(u=>`<div class="frame"><video controls playsinline preload="metadata"><source src="${esc(u)}"${String(u).startsWith('blob:')?'':` type="${isWebm(u)?'video/webm':'video/mp4'}"`}>Your browser does not support video playback.</video></div>`).join('');
+  }else if(media.length>1){
+    body=`<div class="grid">${media.map((u,i)=>`<div class="frame"><img loading="lazy" src="${esc(u)}" alt="${esc((s.heading||title)+' – screenshot '+(i+1))}"></div>`).join('')}</div>`;
+  }else{
+    body=media.map(u=>`<div class="frame"><img loading="lazy" src="${esc(u)}" alt="${esc(s.heading||title)}"></div>`).join('');
+  }
+  return `<section class="sec">${s.heading?`<h2>${esc(s.heading)}</h2>`:''}${s.caption?`<p class="cap">${esc(s.caption)}</p>`:''}${body}</section>`;
+}
+function render(p){
+    document.title=p.title+' · ApexSolutions';
+    const eyebrow=p.eyebrow||('Case study · '+(p.category||'Project'));
+    const t=p.testimonials||[];
+    document.querySelector('#content').innerHTML=`
+      <p class="eyebrow">${esc(eyebrow)}</p>
+      <h1>${esc(p.title)}</h1>
+      <div class="copy">
+        ${p.description?`<p>${esc(p.description)}</p>`:''}
+        ${p.challenge?`<p><b>The challenge:</b> ${esc(p.challenge)}</p>`:''}
+        ${p.solution?`<p><b>The solution:</b> ${esc(p.solution)}</p>`:''}
+        ${p.link?`<a class="live" href="${esc(p.link)}" target="_blank" rel="noopener">Visit the live website</a>`:''}
+      </div>
+      ${sectionsOf(p).map(s=>sectionHTML(s,p.title)).join('')}
+      ${t.length?t.map(q=>`<blockquote class="quote">“${esc(q.quote)}”<footer>${esc(q.name)}${q.role?' · '+esc(q.role):''}</footer></blockquote>`).join(''):''}
+      <div class="links"><a href="/quote?service=${encodeURIComponent(p.category||p.title)}">Want something similar?</a><a href="/#work">Back to services and projects</a></div>
+      <footer class="foot"><span>Technology, applied. We help people and organizations solve problems digitally.</span><span><a href="/">Home</a> &nbsp;·&nbsp; <a href="/quote">Get quote</a></span></footer>`;
+}
+if(location.hash==='#preview'&&parent!==window){
+  /* Admin live preview: draw whatever the editor sends, and keep links from navigating away. */
+  addEventListener('message',e=>{if(e.source===parent&&(e.origin===location.origin||location.protocol==='file:')&&e.data?.type==='apex-preview'){const y=scrollY;render(e.data.project);scrollTo(0,y)}});
+  addEventListener('click',e=>{if(e.target.closest('a'))e.preventDefault()});
+  parent.postMessage({type:'apex-preview-ready'},'*');
+}else(async()=>{
+  try{
+    const r=await fetch('/api/projects/'+encodeURIComponent(slug));
+    if(!r.ok)throw Error('Project not found');
+    render(await r.json());
+  }catch(e){
+    document.querySelector('#content').innerHTML='<div class="empty"><h1 style="font-size:48px">Project not found</h1><p><a class="live" href="/">Back to the website</a></p></div>';
+  }
+})();
+</script>
+</body>
+</html>

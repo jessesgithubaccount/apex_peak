@@ -1,0 +1,8 @@
+# Copy to .dev.vars for local development (wrangler dev). Never commit .dev.vars.
+# Skips the Cloudflare Access login on localhost only. Ignored on any real hostname.
+ACCESS_DEV_EMAIL="you@example.com"
+
+# Optional, only to test lead emails locally:
+# LEADS_NOTIFY_EMAIL="you@example.com"
+# MAIL_FROM="ApexSolutions <quotes@your-verified-domain>"
+# RESEND_API_KEY=""

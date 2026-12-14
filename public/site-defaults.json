@@ -1,0 +1,474 @@
+{
+ "services": [
+  {
+   "id": "website",
+   "title": "Website Design & Development",
+   "desc": "Fast, responsive, professionally designed websites that present your business well on every device.",
+   "tag": "Web",
+   "price": 12000,
+   "plus": true,
+   "note": "Landing / single-page site from KSh 12,000. Multi-page websites start from KSh 25,000.",
+   "onSite": true,
+   "inQuote": true
+  },
+  {
+   "id": "ecommerce",
+   "title": "E-commerce & Online Stores",
+   "desc": "Online shops with product catalogues, secure ordering, and payment integration so you can sell around the clock.",
+   "tag": "Web",
+   "price": 25000,
+   "plus": true,
+   "note": "Starting price. Final price depends on the features you need.",
+   "onSite": true,
+   "inQuote": true
+  },
+  {
+   "id": "software",
+   "title": "Custom Software & Web Apps",
+   "desc": "Purpose-built systems, portals, and dashboards tailored to how your business actually works.",
+   "tag": "Software",
+   "price": 20000,
+   "plus": true,
+   "note": "Starting price. Final price depends on features and AI integrations.",
+   "onSite": true,
+   "inQuote": true
+  },
+  {
+   "id": "automation",
+   "title": "Process Automation",
+   "desc": "Replacing repetitive manual tasks with reliable digital workflows that save time and reduce errors.",
+   "tag": "Software",
+   "price": 15000,
+   "plus": false,
+   "note": "",
+   "onSite": true,
+   "inQuote": true
+  },
+  {
+   "id": "cloud",
+   "title": "Cloud, Hosting & Email",
+   "desc": "Setting up domains, hosting, business email, and cloud tools so your team can work securely from anywhere.",
+   "tag": "Cloud",
+   "price": 10000,
+   "plus": false,
+   "note": "Setup & configuration.",
+   "onSite": true,
+   "inQuote": true
+  },
+  {
+   "id": "elearning",
+   "title": "Digital Skills Course / Training",
+   "desc": "",
+   "tag": "",
+   "price": null,
+   "plus": false,
+   "note": "",
+   "onSite": false,
+   "inQuote": true
+  },
+  {
+   "id": "other",
+   "title": "Something else",
+   "desc": "",
+   "tag": "",
+   "price": null,
+   "plus": false,
+   "note": "",
+   "onSite": false,
+   "inQuote": true
+  }
+ ],
+ "courses": [
+  {
+   "id": "tech-essentials",
+   "cat": "Business",
+   "tone": "",
+   "art": "biz",
+   "level": "Beginner",
+   "title": "Tech Essentials for Business Owners",
+   "sub": "A plain-language guide to technology for business owners and non-tech founders, so you can decide with confidence.",
+   "learn": [
+    "Explain websites, hosting, domains and the cloud in plain language",
+    "Choose the right digital tools for your business",
+    "Work confidently with developers, freelancers and agencies",
+    "Protect your accounts, data and customers online",
+    "Budget realistically for technology and avoid common traps",
+    "Build a simple technology plan for your business"
+   ],
+   "reqs": [
+    "No technical background required",
+    "An existing or planned business"
+   ],
+   "desc": [
+    "Technology decisions affect every business, yet most owners are never taught the basics. This course explains the essentials clearly, without jargon.",
+    "You will finish with a practical technology plan and the confidence to ask the right questions."
+   ],
+   "who": [
+    "Business owners and non-tech founders",
+    "Managers responsible for choosing software and services",
+    "Anyone starting a new business"
+   ],
+   "sections": [
+    [
+     "Technology made simple",
+     [
+      [
+       "How the digital world fits together",
+       10
+      ],
+      [
+       "Websites, hosting and domains explained",
+       12
+      ],
+      [
+       "Cloud services and business email",
+       11
+      ]
+     ]
+    ],
+    [
+     "Choosing the right tools",
+     [
+      [
+       "Software for sales, finance and operations",
+       14
+      ],
+      [
+       "Comparing options and costs",
+       11
+      ]
+     ]
+    ],
+    [
+     "Working with tech people",
+     [
+      [
+       "Briefing a developer or agency",
+       12
+      ],
+      [
+       "Reading quotes and contracts",
+       10
+      ]
+     ]
+    ],
+    [
+     "Staying safe and planning ahead",
+     [
+      [
+       "Passwords, backups and online security",
+       13
+      ],
+      [
+       "Building your technology plan",
+       12
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "web-design-claude",
+   "cat": "Web",
+   "tone": "b",
+   "art": "web",
+   "level": "Beginner",
+   "title": "Web Design with Claude for Non-Tech Founders",
+   "sub": "Built for non-tech founders and business owners: plan, design and publish a professional website with Claude, no coding needed.",
+   "learn": [
+    "Plan a website's purpose, audience and pages",
+    "Write clear instructions that get Claude to build what you want",
+    "Generate and refine page layouts, text and styling",
+    "Review and improve a site for mobile, speed and clarity",
+    "Publish your website and connect a domain",
+    "Update and maintain the site yourself"
+   ],
+   "reqs": [
+    "A computer with internet access",
+    "No design or coding experience required"
+   ],
+   "desc": [
+    "You do not need to be technical to build a good website anymore. This course shows non-technical founders how to work with Claude to get a professional result.",
+    "You will build and publish a real website for your business as you learn."
+   ],
+   "who": [
+    "Non-tech founders and business owners",
+    "Freelancers and consultants creating their own site",
+    "Anyone who wants to launch a website without hiring a developer"
+   ],
+   "sections": [
+    [
+     "Getting started",
+     [
+      [
+       "Welcome and course overview",
+       5
+      ],
+      [
+       "Planning your website",
+       12
+      ],
+      [
+       "Setting up Claude for design work",
+       9
+      ]
+     ]
+    ],
+    [
+     "Building with Claude",
+     [
+      [
+       "Writing effective instructions",
+       14
+      ],
+      [
+       "Creating your homepage",
+       18
+      ],
+      [
+       "Adding pages, forms and contact options",
+       15
+      ]
+     ]
+    ],
+    [
+     "Refining the result",
+     [
+      [
+       "Improving design, text and images",
+       14
+      ],
+      [
+       "Checking mobile and speed",
+       11
+      ]
+     ]
+    ],
+    [
+     "Going live",
+     [
+      [
+       "Publishing and connecting your domain",
+       15
+      ],
+      [
+       "Updating your site after launch",
+       8
+      ],
+      [
+       "Project: launch your business website",
+       25
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "business-automation",
+   "cat": "Automation",
+   "tone": "c",
+   "art": "deploy",
+   "level": "Beginner",
+   "title": "Business Automation Tips & Hacks",
+   "sub": "Simple automation tips and shortcuts for business owners and non-tech founders to save hours each week and reduce mistakes.",
+   "learn": [
+    "Spot the tasks in your business that are worth automating",
+    "Connect everyday apps so they work together",
+    "Automate replies, reminders and data entry",
+    "Build simple workflows without writing code",
+    "Measure the time and money you save",
+    "Keep automations reliable and easy to maintain"
+   ],
+   "reqs": [
+    "A computer with internet access",
+    "Basic comfort with everyday business apps"
+   ],
+   "desc": [
+    "Repetitive tasks take time that could go into growing your business. This course shows you simple, proven ways to hand them to software.",
+    "Each lesson is built around a practical example you can apply the same day."
+   ],
+   "who": [
+    "Business owners and non-tech founders",
+    "Office and operations teams",
+    "Freelancers who want to save time on admin"
+   ],
+   "sections": [
+    [
+     "Finding what to automate",
+     [
+      [
+       "Where time is lost in a business",
+       9
+      ],
+      [
+       "Choosing the best tasks to automate first",
+       11
+      ]
+     ]
+    ],
+    [
+     "Core automation skills",
+     [
+      [
+       "Connecting apps and tools",
+       14
+      ],
+      [
+       "Triggers, actions and workflows",
+       13
+      ],
+      [
+       "Automating messages and reminders",
+       12
+      ]
+     ]
+    ],
+    [
+     "Tips and shortcuts",
+     [
+      [
+       "Time-saving templates and tricks",
+       13
+      ],
+      [
+       "Common mistakes and how to avoid them",
+       9
+      ]
+     ]
+    ],
+    [
+     "Making it last",
+     [
+      [
+       "Testing and monitoring your automations",
+       10
+      ],
+      [
+       "Measuring results",
+       8
+      ],
+      [
+       "Project: automate a real business task",
+       22
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "id": "ai-at-work",
+   "cat": "AI",
+   "tone": "",
+   "art": "ai",
+   "level": "All levels",
+   "title": "AI at Work for All Professionals",
+   "sub": "How AI can help professionals in every field work faster and smarter, explained in plain language.",
+   "learn": [
+    "Explain what AI is and what it can and cannot do",
+    "Write clear prompts that give useful results",
+    "Use AI for writing, research, planning and analysis",
+    "Choose the right AI tool for each task",
+    "Check AI output for accuracy and bias",
+    "Create a simple plan to use AI in your daily work"
+   ],
+   "reqs": [
+    "No technical background required",
+    "A computer or smartphone with internet access"
+   ],
+   "desc": [
+    "AI is changing how people work, and you do not need to be a programmer to benefit. This course explains the essentials in plain language.",
+    "You will leave with practical skills and a realistic view of where AI helps and where it does not."
+   ],
+   "who": [
+    "Professionals in every field",
+    "Business owners and non-tech founders",
+    "Students preparing for the workplace",
+    "Anyone curious about using AI responsibly"
+   ],
+   "sections": [
+    [
+     "Understanding AI",
+     [
+      [
+       "What AI is, in simple terms",
+       10
+      ],
+      [
+       "What AI can and cannot do",
+       9
+      ]
+     ]
+    ],
+    [
+     "Using AI in practice",
+     [
+      [
+       "Writing effective prompts",
+       15
+      ],
+      [
+       "AI for writing and communication",
+       14
+      ],
+      [
+       "AI for research and planning",
+       13
+      ],
+      [
+       "Hands-on: save time on a real task",
+       16
+      ]
+     ]
+    ],
+    [
+     "Using AI responsibly",
+     [
+      [
+       "Accuracy, bias and privacy",
+       11
+      ],
+      [
+       "Good practice at work",
+       8
+      ]
+     ]
+    ],
+    [
+     "Your AI plan",
+     [
+      [
+       "Choosing the right tools",
+       9
+      ],
+      [
+       "Building your personal adoption plan",
+       10
+      ]
+     ]
+    ]
+   ]
+  }
+ ],
+ "titles": {
+  "home": "ApexSolutions | Information Technology Company in Nairobi",
+  "about": "About | ApexSolutions",
+  "services": "Services | ApexSolutions",
+  "elearning": "E-learning | ApexSolutions",
+  "contact": "Contact | ApexSolutions",
+  "book": "Get Quote | ApexSolutions",
+  "privacy": "Privacy Policy | ApexSolutions",
+  "terms": "Terms of Service | ApexSolutions",
+  "iceydrops": "Icey Drops & Refill Case Study | ApexSolutions",
+  "bmev": "BM EV Solutions Case Study | ApexSolutions",
+  "apexsite": "ApexSolutions Website Case Study | ApexSolutions"
+ },
+ "arts": [
+  "web",
+  "biz",
+  "deploy",
+  "chip",
+  "chat",
+  "ai",
+  "cloud"
+ ]
+}

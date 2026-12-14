@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1c5ff2">
+<title>My account · ApexSolutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1c5ff2;--lime:#b8ec1f;--black:#0a0b0c;--bg:#fff;--fg:#0a0b0c;--mut:rgba(10,11,12,.66);--line:rgba(10,11,12,.14);--soft:#f4f6fa;--sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px max(5vw,20px);border-bottom:1px solid var(--line)}
+.brand{font-weight:800;letter-spacing:-.02em;text-decoration:none;font-size:20px}
+.brand span{color:var(--blue)}
+.nav-right{display:flex;align-items:center;gap:18px;font-size:14px}
+.link{background:none;border:0;padding:0;font:inherit;color:var(--blue);cursor:pointer;text-decoration:none}
+.link:hover{text-decoration:underline}
+main{max-width:860px;margin:0 auto;padding:clamp(32px,6vw,64px) 20px 80px}
+h1{font-size:clamp(32px,5vw,48px);letter-spacing:-.04em;line-height:1.05;margin:0 0 10px;font-weight:700}
+.sub{color:var(--mut);margin:0 0 32px;font-size:17px}
+.welcome{background:var(--lime);color:var(--black);border-radius:14px;padding:16px 20px;margin-bottom:28px;font-weight:600}
+.welcome small{display:block;font-weight:500;opacity:.8;margin-top:2px}
+.btn{display:inline-block;border:0;border-radius:999px;background:var(--blue);color:#fff;font:inherit;font-weight:600;padding:13px 24px;cursor:pointer;text-decoration:none}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.orders-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px}
+.orders-head h2{margin:0;font-size:22px;letter-spacing:-.02em}
+.order{border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:14px;background:#fff}
+.order-top{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.order h3{margin:0 0 4px;font-size:19px;letter-spacing:-.02em}
+.meta{color:var(--mut);font-size:14px}
+.badge{display:inline-block;border-radius:999px;padding:5px 13px;font-size:13px;font-weight:700;white-space:nowrap}
+.badge.requested{background:#eef2fa;color:#31466c}
+.badge.in_progress{background:#fff3d6;color:#8a5a00}
+.badge.delivered{background:var(--lime);color:var(--black)}
+.track{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:20px}
+.track div{font-size:12.5px;color:var(--mut)}
+.track div:before{content:"";display:block;height:4px;border-radius:4px;background:var(--line);margin-bottom:7px}
+.track div.on{color:var(--fg);font-weight:600}
+.track div.on:before{background:var(--blue)}
+.order.done .track div.on:before{background:#7fb000}
+.note{margin:14px 0 0;font-size:14px;color:var(--mut);white-space:pre-line}
+.empty{border:1px dashed var(--line);border-radius:16px;padding:40px 24px;text-align:center;color:var(--mut)}
+.empty p{margin:0 0 18px}
+.card{max-width:420px;margin:0 auto;border:1px solid var(--line);border-radius:18px;padding:28px}
+.card h1{font-size:30px}
+label{display:block;font-size:13px;font-weight:600;margin:16px 0 6px}
+input{width:100%;font:inherit;font-size:16px;padding:13px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--fg)}
+input:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:transparent}
+.err{color:#d6281f;font-size:14px;margin-top:12px;min-height:1.2em}
+.hidden{display:none!important}
+@media(max-width:560px){.nav-right span{display:none}.order{padding:18px}}
+.brand{display:inline-flex;align-items:center;gap:10px}.brand svg{flex:none}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="46 55 305 262" width="36" height="31" aria-hidden="true"><path fill="#1d5ff3" d="M250 97 350 316.5H150z"/><path fill="#0a0b0c" d="M170 72 293.5 316.5H46.5z"/><path fill="#2a2d32" d="M170 72 204.5 140h-69z"/><circle cx="170" cy="73" r="18" fill="#b8ec1e"/></svg><div>APEX<span>SOLUTIONS</span></div></a>
+  <div class="nav-right">
+    <span class="meta" id="who"></span>
+    <a class="link" href="/">Website</a>
+    <button class="link hidden" id="logout" type="button">Sign out</button>
+  </div>
+</header>
+
+<main>
+  <section id="loading"><p class="sub">Loading your account…</p></section>
+
+  <section id="login" class="hidden">
+    <div class="card">
+      <h1>Sign in</h1>
+      <p class="sub" style="font-size:15px;margin-bottom:6px">Use the email and password you chose when you requested a quote.</p>
+      <form id="loginForm" novalidate>
+        <label for="email">Email</label>
+        <input id="email" type="email" autocomplete="email" required>
+        <label for="password">Password</label>
+        <input id="password" type="password" autocomplete="current-password" required>
+        <div class="err" id="loginErr" role="alert"></div>
+        <button class="btn" id="loginBtn" type="submit" style="width:100%;margin-top:6px">Sign in</button>
+      </form>
+      <p class="meta" style="margin:18px 0 0;text-align:center">No account yet? Accounts are created when you <a class="link" href="/quote">request a quote</a>.</p>
+    </div>
+  </section>
+
+  <section id="account" class="hidden">
+    <div id="welcome" class="welcome hidden">Your account is ready.<small>Your quote request is below. We will update its status here as we work on it.</small></div>
+    <h1 id="hello">Your orders</h1>
+    <p class="sub">The services you have requested, and whether they have been delivered.</p>
+    <div class="orders-head"><h2>Orders</h2><a class="link" href="/quote">Request another quote →</a></div>
+    <div id="orders"></div>
+  </section>
+</main>
+
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)};
+  var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]})};
+  var LABELS={requested:"Requested",in_progress:"In progress",delivered:"Delivered"};
+  var STEPS=["requested","in_progress","delivered"];
+  function fmt(iso){try{return new Date(iso).toLocaleDateString("en-KE",{year:"numeric",month:"short",day:"numeric"})}catch(e){return ""}}
+  function show(id){["#loading","#login","#account"].forEach(function(s){$(s).classList.toggle("hidden",s!==id)});$("#logout").classList.toggle("hidden",id!=="#account");if(id!=="#account")$("#who").textContent=""}
+
+  function renderOrders(orders){
+    if(!orders.length){
+      $("#orders").innerHTML='<div class="empty"><p>You have no orders yet.</p><a class="btn" href="/quote">Request a quote</a></div>';
+      return;
+    }
+    $("#orders").innerHTML=orders.map(function(o){
+      var at=Math.max(0,STEPS.indexOf(o.status));
+      var steps=STEPS.map(function(k,i){return '<div class="'+(i<=at?"on":"")+'">'+LABELS[k]+'</div>'}).join("");
+      var when=o.status==="delivered"&&o.deliveredAt?"Delivered "+fmt(o.deliveredAt):"Requested "+fmt(o.createdAt);
+      return '<article class="order'+(o.status==="delivered"?" done":"")+'">'+
+        '<div class="order-top"><div><h3>'+esc(o.service||"Quote request")+'</h3>'+
+        '<div class="meta">'+(o.reference?esc(o.reference)+" · ":"")+esc(when)+'</div></div>'+
+        '<span class="badge '+esc(o.status)+'">'+esc(LABELS[o.status]||o.status)+'</span></div>'+
+        '<div class="track" aria-label="Order progress">'+steps+'</div>'+
+        (o.message?'<p class="note"><strong>Your notes:</strong> '+esc(o.message)+'</p>':'')+
+      '</article>';
+    }).join("");
+  }
+
+  function load(){
+    fetch("/api/account/me",{credentials:"same-origin"}).then(function(r){
+      if(r.status===401){show("#login");return null}
+      if(!r.ok)throw new Error("failed");
+      return r.json();
+    }).then(function(d){
+      if(!d)return;
+      var name=(d.user.firstName||"").trim();
+      $("#hello").textContent=name?"Hello, "+name:"Your orders";
+      $("#who").textContent=d.user.email;
+      renderOrders(d.orders||[]);
+      if(/[?&]welcome=1/.test(location.search)){
+        $("#welcome").classList.remove("hidden");
+        history.replaceState(null,"","/account");
+      }
+      show("#account");
+    }).catch(function(){
+      $("#loading").innerHTML='<p class="sub">We could not load your account. Please refresh the page.</p>';
+    });
+  }
+
+  $("#loginForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    var b=$("#loginBtn"),err=$("#loginErr");err.textContent="";
+    b.disabled=true;b.textContent="Signing in…";
+    fetch("/api/account/login",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({email:$("#email").value,password:$("#password").value})})
+    .then(function(r){return r.json().catch(function(){return{}}).then(function(d){return{ok:r.ok,d:d}})})
+    .then(function(x){
+      if(!x.ok){err.textContent=x.d.error||"Could not sign in.";return}
+      $("#password").value="";show("#loading");load();
+    })
+    .catch(function(){err.textContent="Could not reach the server. Check your connection and try again."})
+    .then(function(){b.disabled=false;b.textContent="Sign in"});
+  });
+
+  $("#logout").addEventListener("click",function(){
+    fetch("/api/account/logout",{method:"POST",credentials:"same-origin",headers:{"X-Apex-Account":"1"}})
+      .then(function(){show("#login")});
+  });
+
+  load();
+})();
+</script>
+</body>
+</html>

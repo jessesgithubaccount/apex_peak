@@ -1,0 +1,3024 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ApexSolutions · Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --page:#c3bdf6;--page2:#aaa3ec;
+  --frame:#ffffff;--bg:#f5f5fa;--card:#ffffff;--line:#ececf4;
+  --dark:#17122f;--text:#2b2547;--mut:#9b99b0;
+  --lav:#c3bdf5;--lav2:#b3abf2;--accent:#7f74e0;
+  --orange:#ffb36b;--pink:#ff7fe0;--green:#2fbf71;
+  --font:"Poppins",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;font-family:var(--font);color:var(--text);background:#fff;padding:0}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit}
+.hidden{display:none!important}
+
+.frame{max-width:1560px;margin:0 auto;background:transparent;padding:0}
+.shell{background:#fff;display:grid;grid-template-columns:minmax(0,1fr);padding:16px;min-height:100vh}
+
+/* ---------- menu ---------- */
+.logo{width:46px;height:40px;flex:none}
+.toplogo{display:flex;flex:none}
+.mpill{font:inherit;font-size:14px;font-weight:600;color:var(--dark);background:#fff;border:2px solid var(--dark);border-radius:999px;padding:9px 22px;cursor:pointer;transition:background .15s,color .15s;flex:none}
+.mpill:hover{background:var(--dark);color:#fff}
+.menuov{position:fixed;inset:0;z-index:100;background:var(--dark);color:#fff;display:flex;flex-direction:column;padding:20px 28px}
+.menuov[hidden]{display:none}
+.mtop{display:flex;align-items:center;justify-content:space-between}
+.menuov .mpill{background:transparent;color:#fff;border-color:#fff}
+.menuov .mpill:hover{background:#fff;color:var(--dark)}
+.mnav{flex:1;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:0}
+.ml{position:relative;font:inherit;font-size:clamp(20px,3.2vw,32px);font-weight:600;letter-spacing:-.01em;color:#fff;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.14);padding:12px 0;text-align:left;text-decoration:none;cursor:pointer;text-transform:lowercase;transition:color .15s}
+.mnav>.ml:last-child{border-bottom:0}
+.ml:hover,.ml.on{color:var(--lav2)}
+.ml .badge{display:inline-block;vertical-align:middle;margin-left:16px;width:12px;height:12px;border-radius:50%;background:var(--pink)}
+.mfoot{text-align:left;color:rgba(255,255,255,.55);font-size:13px;margin:0}
+/* ---------- top bar ---------- */
+.main{min-width:0;padding:4px 4px 48px}
+.top{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.search{display:flex;align-items:center;gap:12px;width:100%;background:transparent;border:0;border-bottom:1px solid #d9d9de;border-radius:0;padding:0 2px;height:56px;margin:0 0 14px}
+.search svg{width:22px;height:22px;stroke:#77767f;fill:none;stroke-width:1.8;stroke-linecap:round;flex:none}
+.search input{border:0;background:transparent;outline:none;flex:1;min-width:0;font:inherit;font-size:15px;color:var(--dark)}
+.search input::placeholder{color:var(--mut)}
+.search input:focus{box-shadow:none;border:0;outline:none}
+.search:focus-within{border-bottom-color:var(--accent)}
+.top .sp{flex:1}
+.ib{width:52px;height:52px;border-radius:50%;border:0;background:#ebebf3;color:#55526e;display:grid;place-items:center;cursor:pointer;position:relative}
+.ib:hover{background:#e2e2ee}
+.ib svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ib .badge{position:absolute;top:11px;right:12px;width:10px;height:10px;border-radius:50%;background:var(--pink);border:2px solid #ebebf3}
+.avatar{width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,var(--lav2),var(--pink));color:#fff;display:grid;place-items:center;font-weight:700;font-size:19px;flex:none;border:3px solid #fff;box-shadow:0 4px 14px rgba(60,50,140,.2)}
+.whoTxt{font-size:12px;color:var(--mut);max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.banner{border-radius:20px;padding:14px 18px;margin-bottom:18px;font-size:13.5px}
+.banner.warn{background:#fff6e2;border:1px solid #f1d28a;color:#6b4b00}
+.banner.info{background:#ecebfc;border:1px solid #d6d2f6;color:#4a40a8}
+.banner a{font-weight:600}
+
+/* ---------- dashboard layout ---------- */
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:22px}
+h2.sec{margin:26px 0 14px;font-size:21px;font-weight:500;color:var(--dark);letter-spacing:-.01em}
+h2.sec:first-child{margin-top:0}
+.hero{margin-top:26px;background:var(--lav);border-radius:26px;padding:32px 36px;position:relative;overflow:hidden;min-height:150px;display:flex;flex-direction:column;justify-content:center;gap:20px}
+.hero h1{margin:0;font-size:clamp(20px,2.3vw,26px);font-weight:500;line-height:1.35;max-width:420px;color:var(--dark);position:relative;z-index:1}
+.hero h1 b{font-weight:700}
+.pill{border:0;border-radius:999px;background:var(--dark);color:#fff;font-weight:500;font-size:14px;padding:14px 28px;cursor:pointer;box-shadow:0 10px 22px rgba(23,18,47,.25);width:fit-content;position:relative;z-index:1;text-decoration:none;display:inline-block}
+.pill:hover{background:#2a2250}
+.pill.sm{padding:11px 24px;font-size:13.5px}
+.pill:disabled{opacity:.55;cursor:wait}
+.pill.ghost{background:#ebebf3;color:var(--dark);box-shadow:none}
+.pill.ghost:hover{background:#e0e0ee}
+.pill.danger{background:#ffe6f6;color:#c2188f;box-shadow:none;padding:9px 18px;font-size:13px}
+.hero svg.hero-art{position:absolute;right:0;top:0;height:100%;width:46%;max-width:380px}
+
+.prog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pcard{border-radius:24px;padding:18px 18px 16px;position:relative;color:var(--dark);min-height:170px;display:flex;flex-direction:column;justify-content:flex-end}
+.pcard.c1{background:var(--lav)}.pcard.c2{background:var(--orange)}
+.pcard .ico{position:absolute;left:18px;top:16px;width:50px;height:50px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.pcard .ico svg{width:24px;height:24px;stroke:var(--dark);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pcard .dots{position:absolute;right:18px;top:16px;font-size:13px;letter-spacing:2px;opacity:.55;font-weight:700}
+.pcard .tt{font-size:13px;font-weight:500;margin-bottom:12px;line-height:1.35}
+.pbar{height:5px;border-radius:5px;background:rgba(23,18,47,.18);overflow:hidden}
+.pbar span{display:block;height:100%;background:var(--dark);border-radius:5px;width:0;transition:width .6s}
+.prow{display:flex;justify-content:space-between;font-size:11.5px;margin-top:9px;opacity:.7;font-weight:500}
+
+.arts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.art{background:#fff;border-radius:24px;padding:5px;border:0;text-align:left;cursor:pointer;display:block;width:100%}
+.art .pic{border-radius:20px;height:150px;overflow:hidden;background:#ece9fb;display:grid;place-items:center;position:relative}
+.art .pic img{width:100%;height:100%;object-fit:cover}
+.art .pic svg{width:100%;height:100%}
+.art .tx{padding:14px 16px 14px}
+.art .tx b{display:block;font-size:14.5px;font-weight:500;line-height:1.4;color:var(--dark)}
+.art .tx small{display:flex;gap:8px;align-items:center;color:var(--mut);font-size:11.5px;margin-top:8px}
+.art .tx small svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:1.8}
+
+/* ---------- right column ---------- */
+.lcard{background:#fff;border-radius:26px;padding:20px 22px;margin-bottom:14px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tag{border-radius:999px;padding:4px 14px;font-size:11px;font-weight:500;color:var(--dark);background:var(--lav)}
+.tag.t2{background:#c9f5ea}.tag.t3{background:var(--orange)}.tag.t4{background:#ffc9f1}
+.lcard .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.lcard h3{margin:0;font-size:18px;font-weight:500;color:var(--dark)}
+.lcard .stt{font-size:14px;font-weight:600;color:var(--dark);white-space:nowrap}
+.lcard p{margin:8px 0 14px;font-size:12.5px;color:var(--mut);line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.meta2{display:flex;gap:18px;font-size:12.5px;color:#55526e;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.meta2 span{display:flex;align-items:center;gap:7px}
+.meta2 svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lfoot{display:flex;align-items:center;justify-content:space-between;margin-top:16px;gap:10px}
+.avs{display:flex}
+.ava{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:600;font-size:13px;border:2px solid #fff;flex:none}
+.avs .ava+.ava{margin-left:-9px}
+.linkcard{background:#fff;border-radius:26px;padding:18px 20px;margin:8px 0 24px}
+.linkcard b{font-size:14px;font-weight:600;color:var(--dark)}
+.linkcard p{margin:6px 0 12px;font-size:12px;color:var(--mut);line-height:1.5}
+.linkcard .copy{display:flex;gap:8px}
+.linkcard input{flex:1;min-width:0;border:0;background:var(--bg);border-radius:999px;padding:11px 16px;font-size:12.5px}
+.empty{color:var(--mut);font-size:13.5px;padding:14px 4px}
+
+/* ---------- panels (leads, projects) ---------- */
+.panel{background:#fff;border-radius:26px;padding:clamp(20px,2.6vw,32px);margin-bottom:18px}
+.panel h2{margin:0 0 6px;font-size:21px;font-weight:500;color:var(--dark)}
+.muted{color:var(--mut);font-size:13px;line-height:1.6}
+.toolbar{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin:18px 0}
+.toolbar>div{min-width:190px}
+label{display:block;font-size:12.5px;font-weight:600;color:var(--dark);margin-bottom:7px}
+input,textarea,select{width:100%;padding:12px 16px;border:1px solid var(--line);border-radius:16px;background:#fff;outline:none;font-size:14px}
+input:focus,textarea:focus,select:focus{border-color:var(--lav2);box-shadow:0 0 0 3px rgba(179,171,242,.3)}
+textarea{min-height:100px;resize:vertical}
+select{border-radius:999px}
+.hint{background:var(--bg);border-radius:16px;padding:13px 18px;font-size:13px;color:var(--text);font-weight:500}
+.lead{border-top:1px solid var(--line);padding:18px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px}
+.lead:first-child{border-top:0}
+.lead .head{display:flex;gap:14px;align-items:center}
+.lead .head .ava{width:46px;height:46px;font-size:16px;border:0}
+.lead strong{color:var(--dark);font-weight:600;display:block}
+.lead .meta{color:var(--mut);font-size:12.5px;line-height:1.65}
+.lead details{margin-top:10px;margin-left:60px}
+.lead summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:13px}
+.lead details pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);padding:14px;border-radius:16px;font-size:12px}
+.lead .actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:flex-end}
+.lead .actions select{width:auto;padding:8px 14px;font-size:12.5px}
+.lead .actions label{margin:0;font-size:11.5px;display:flex;align-items:center;gap:7px;color:var(--mut);font-weight:500}
+.lead .actions a{color:var(--accent);font-weight:600;font-size:13px;text-decoration:none}
+.lead textarea{min-height:60px;max-width:340px}
+/* where a lead left off */
+.trail{margin:12px 0 0 60px;max-width:460px;font-size:12.5px;color:var(--mut)}
+.segs{display:flex;gap:3px;margin-bottom:6px}
+.segs i{flex:1;height:7px;border-radius:4px;background:rgba(23,18,47,.13)}
+.segs i.done{background:var(--dark)}
+.segs i.stop{background:#e5604d;height:11px;margin-top:-2px}
+.trail b,.drophead b{color:var(--dark)}
+.drophead{margin:0 0 14px}
+.drow{display:grid;grid-template-columns:130px minmax(0,1fr) 76px;gap:10px;align-items:center;font-size:12.5px;padding:5px 0}
+.drow .bar{height:12px;border-radius:6px;background:rgba(23,18,47,.09);overflow:hidden}
+.drow .bar span{display:block;height:100%;background:var(--dark)}
+.drow.top{font-weight:700;color:var(--dark)}
+.drow.top .bar span{background:#e5604d}
+.drow em{font-style:normal;text-align:right}
+@media(max-width:620px){.trail{margin-left:0}.drow{grid-template-columns:104px minmax(0,1fr) 62px}}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.wide{grid-column:1/-1}
+.field{margin-bottom:6px}
+.group{border-radius:22px;padding:20px;margin:12px 0 16px;background:var(--bg)}
+.group h3{margin:0 0 4px;font-size:15px;font-weight:600;color:var(--dark)}
+.group small{color:var(--mut)}
+.thumbs,.existing-media{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.thumbs img{width:75px;height:58px;object-fit:cover;border-radius:12px}
+.existing-item{display:flex;align-items:center;gap:8px;background:#fff;border-radius:16px;padding:6px}
+.existing-item img{width:75px;height:58px;object-fit:cover;border-radius:12px}
+.thumb{position:relative;margin:6px 6px 0 0}
+.thumb img{width:110px;height:84px;display:block}
+.thumb.video{display:flex;align-items:center;background:#fff;border-radius:16px;padding:10px 24px 10px 12px}
+.thumb-x{position:absolute;top:-8px;right:-8px;width:28px;height:28px;padding:0;border:2px solid #fff;border-radius:50%;background:#c62828;color:#fff;font-size:18px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.pv-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;align-items:start}
+.pv-split .grid{grid-template-columns:minmax(0,1fr)}
+.pv-split .grid>*{grid-column:1/-1}
+.pv-panel{position:sticky;top:12px;height:calc(100vh - 24px);background:#fff;border:1px solid #d9dce3;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.pv-head{display:flex;flex-wrap:wrap;gap:4px 12px;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #e6e8ec;color:#0a0b0c}
+.pv-body{flex:1;overflow:hidden}
+.pv-body iframe{border:0;transform-origin:0 0;display:block}
+@media(max-width:1100px){.pv-split{grid-template-columns:minmax(0,1fr)}.pv-panel{position:static;height:75vh}}
+.progress{height:8px;background:#e3e1f5;border-radius:8px;overflow:hidden;margin-top:10px}
+.progress span{display:block;height:100%;width:0;background:var(--dark);transition:width .15s}
+.project{display:flex;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.project:first-child{border-top:0}
+.project img,.project .ph{width:84px;height:66px;object-fit:cover;border-radius:16px;background:var(--lav)}
+.project .info{flex:1;min-width:180px}
+.project strong{display:block;color:var(--dark);font-weight:600}
+.link{color:var(--accent);font-weight:600;font-size:13px;text-decoration:none}
+.status{margin-left:12px;font-size:13.5px;color:var(--text)}
+
+/* ---------- section builder ---------- */
+.sec-card{background:#fff;border-radius:20px;padding:18px;margin:12px 0}
+.sec-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;color:var(--dark)}
+.sec-tools button{border:0;background:var(--bg);width:34px;height:34px;border-radius:50%;cursor:pointer;margin-left:6px;font-size:15px}
+.sec-tools button:disabled{opacity:.35;cursor:default}
+.sec-tools .del{width:auto;padding:0 14px;color:#c2188f;background:#ffe6f6;font-weight:600;font-size:12.5px;border-radius:999px}
+.addbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.presets{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--mut)}
+.pre{border:0;background:#fff;border-radius:999px;padding:7px 14px;font-size:12.5px;cursor:pointer;color:var(--dark);font-weight:500}
+.pre:hover{background:var(--lav)}
+/* ---------- site editor (site text, services, courses) ---------- */
+.pill[hidden]{display:none}
+.sitebar{align-items:center}.sitebar>div{min-width:170px}
+.siteframe{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fff}
+.siteframe iframe{display:block;width:100%;height:68vh;min-height:460px;border:0}
+.edit-on{background:var(--lav)!important;color:var(--dark)!important}
+.tip{font-size:12.5px;color:var(--mut);line-height:1.6;margin:0 0 4px}
+.edrow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto;gap:10px;align-items:center;border-top:1px solid var(--line);padding:12px 0;font-size:13px}
+.edrow:first-of-type{border-top:0}.edrow s{color:var(--mut)}.edrow b{font-weight:500;color:var(--dark)}
+.ecard{background:var(--bg);border-radius:22px;padding:18px;margin:12px 0}
+.ecard .etop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.ecard .etop strong{color:var(--dark);font-size:15px;font-weight:600}
+.ecard .tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.ecard .tools button,.mini{border:0;background:#fff;border-radius:999px;min-width:34px;height:34px;padding:0 12px;cursor:pointer;font-size:13px;font-weight:600;color:var(--dark)}
+.ecard .tools button:disabled{opacity:.35;cursor:default}
+.ecard .tools .del,.mini.del{background:#ffe6f6;color:#c2188f}
+.chk{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;margin:0}
+.chk input{width:auto;accent-color:var(--dark)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.crow{display:flex;align-items:center;gap:12px;padding:14px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.crow:first-of-type{border-top:0}.crow .info{flex:1;min-width:200px}.crow strong{display:block;color:var(--dark);font-weight:600}
+.lec{display:grid;grid-template-columns:minmax(0,1fr) 86px auto;gap:8px;margin:8px 0;align-items:center}
+.lec input[type=number]{padding:12px 10px}
+.savebar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px}
+@media(max-width:700px){.grid3{grid-template-columns:1fr}.edrow{grid-template-columns:1fr}.siteframe iframe{height:62vh}}
+/* ---------- responsive ---------- */
+@media(max-width:1180px){
+  .cols{grid-template-columns:1fr}
+}
+@media(max-width:860px){
+  .prog,.arts,.grid{grid-template-columns:1fr}
+  .wide{grid-column:auto}
+  .hero{padding:26px 24px}.hero svg.hero-art{opacity:.35;width:60%}
+  .lead{grid-template-columns:1fr}.lead .actions{justify-content:flex-start}.lead details{margin-left:0}
+}
+@media(max-width:700px){
+  .shell{grid-template-columns:1fr;padding:10px;gap:12px}
+    .whoTxt{display:none}
+  .top{gap:8px}.mpill{padding:9px 16px}.ib{width:46px;height:46px}.avatar{width:46px;height:46px}
+}
+/* ==========================================================================
+   BUSINESS METRICS screen (admin.html, "business metrics" in the menu)
+   Uses the colours already defined at the top of this stylesheet:
+   --dark, --accent, --lav, --lav2, --orange, --pink, --bg, --line, --mut, --text.
+   ========================================================================== */
+
+/* ---- Toolbar: the Period dropdown (a plain line with an arrow) and the three action buttons ----
+   The buttons stay in one row and shrink with the screen; on phones the Period line goes full width. */
+.toolbar > .mactions {
+  min-width: 0;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 10px;
+}
+.mactions .pill {
+  flex: 0 1 auto;
+  min-width: 0;
+  white-space: nowrap;
+}
+select.linesel {
+  -webkit-appearance: none;
+  appearance: none;
+  border: 0;
+  border-bottom: 1px solid #d9d9de;
+  border-radius: 0;
+  background: transparent
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2355526e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+    no-repeat right 2px center/18px;
+  padding: 10px 30px 10px 2px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--dark);
+  cursor: pointer;
+  min-width: 190px;
+}
+select.linesel:hover {
+  border-bottom-color: var(--lav2);
+}
+select.linesel:focus {
+  border-bottom-color: var(--accent);
+  box-shadow: none;
+}
+@media (max-width: 700px) {
+  .toolbar > .pfield {
+    flex: 1 1 100%;
+    text-align: center;
+  }
+  .pfield label {
+    text-align: center;
+  }
+  .pfield select.linesel {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding-left: 30px;
+    text-align: center;
+    text-align-last: center;
+  }
+  .toolbar > .mactions {
+    flex: 1 1 100%;
+    gap: clamp(4px, 1.6vw, 10px);
+  }
+  .mactions .pill {
+    flex: 1 1 auto;
+    width: auto;
+    padding: clamp(8px, 2.4vw, 11px) clamp(5px, 2vw, 16px);
+    font-size: clamp(9px, 2.9vw, 13.5px);
+    text-align: center;
+    letter-spacing: -0.01em;
+  }
+}
+
+/* ---- Summary cards at the top (Revenue, Receipts, Average receipt, ...) ---- */
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 14px;
+  margin: 6px 0 4px;
+}
+.kpi {
+  border-radius: 24px;
+  padding: 18px 20px;
+  color: var(--dark);
+  min-height: 122px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+.kpi.k1 {
+  background: var(--lav);
+}
+.kpi.k2 {
+  background: var(--orange);
+}
+.kpi.k3 {
+  background: #ffc9f1;
+}
+.kpi.k4 {
+  background: #c9f5ea;
+}
+.kpi.k5 {
+  background: #e3e1f9;
+}
+.kpi.k6 {
+  background: #ffe9d3;
+}
+.kpi small {
+  font-size: 12px;
+  font-weight: 500;
+  opacity: 0.75;
+}
+.kpi strong {
+  font-size: clamp(20px, 2.2vw, 26px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.kpi .delta {
+  font-size: 11.5px;
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+/* ---- Charts: revenue by month (columns) and by service / payment method (horizontal bars) ---- */
+.chartgrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 18px;
+  margin-top: 6px;
+}
+.chartbox {
+  background: var(--bg);
+  border-radius: 22px;
+  padding: 20px;
+  min-width: 0;
+}
+.chartbox h3 {
+  margin: 0 0 14px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--dark);
+}
+.mbars {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+}
+.mcol {
+  flex: 1 0 46px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.mcol .mv {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--dark);
+  height: 14px;
+  white-space: nowrap;
+}
+.mtrack {
+  height: 150px;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.mbar {
+  width: 72%;
+  max-width: 44px;
+  background: var(--accent);
+  border-radius: 10px 10px 4px 4px;
+}
+.mcol .ml2 {
+  font-size: 11px;
+  color: var(--mut);
+  white-space: nowrap;
+}
+.hrow {
+  display: grid;
+  grid-template-columns: minmax(80px, 130px) minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  margin: 10px 0;
+  font-size: 12.5px;
+}
+.hrow .hl {
+  color: var(--dark);
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.htrack {
+  height: 10px;
+  border-radius: 10px;
+  background: #e3e1f5;
+  overflow: hidden;
+}
+.htrack span {
+  display: block;
+  height: 100%;
+  background: var(--dark);
+  border-radius: 10px;
+}
+.hrow .hv {
+  color: var(--text);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.hrow .hv small {
+  color: var(--mut);
+  font-weight: 500;
+}
+
+/* ---- Tables: customer analysis and receipts list (wide tables scroll sideways inside .tscroll) ---- */
+.tscroll {
+  overflow-x: auto;
+  margin: 0 -4px;
+  padding: 0 4px;
+}
+table.mt {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  min-width: 760px;
+}
+table.mt th {
+  text-align: left;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--mut);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+table.mt td {
+  padding: 12px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+  color: var(--text);
+}
+table.mt th.r,
+table.mt td.r {
+  text-align: right;
+  white-space: nowrap;
+}
+table.mt tbody tr:last-child td {
+  border-bottom: 0;
+}
+table.mt tfoot td {
+  font-weight: 600;
+  color: var(--dark);
+  border-top: 2px solid var(--line);
+  border-bottom: 0;
+}
+.cname {
+  font: inherit;
+  font-weight: 600;
+  color: var(--dark);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+}
+.cname:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.subt {
+  display: block;
+  color: var(--mut);
+  font-size: 11.5px;
+  font-weight: 400;
+  margin-top: 2px;
+}
+.chip {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 3px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--lav);
+  color: var(--dark);
+  white-space: nowrap;
+}
+.chip.rep {
+  background: #c9f5ea;
+}
+.mini.edit {
+  background: var(--bg);
+}
+.rowtools {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+}
+
+/* ---- Upload form: the file drop area and the four-column payment row ---- */
+.drop {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border: 2px dashed #cfcbf0;
+  border-radius: 20px;
+  padding: 16px 18px;
+  background: #fff;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--text);
+}
+.drop:hover,
+.drop.over {
+  border-color: var(--accent);
+  background: #f4f2ff;
+}
+.drop input {
+  display: none;
+}
+.drop .dthumb {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  background: var(--bg);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  flex: none;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+}
+.drop .dthumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.drop b {
+  display: block;
+  color: var(--dark);
+  font-weight: 600;
+}
+.drop small {
+  color: var(--mut);
+}
+.grid4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+/* ---- "Delivered orders with no receipt yet" list ---- */
+.missing {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+}
+.missing:first-of-type {
+  border-top: 0;
+}
+
+/* ---- Smaller screens ---- */
+@media (max-width: 1000px) {
+  .chartgrid {
+    grid-template-columns: 1fr;
+  }
+  .grid4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .grid4 {
+    grid-template-columns: 1fr;
+  }
+  .hrow {
+    grid-template-columns: minmax(70px, 100px) minmax(0, 1fr) auto;
+  }
+}
+
+/* outlines so white cards stay visible on the white page */
+.art,.lcard,.linkcard,.panel{border:1px solid #e8e8f1}
+</style>
+</head>
+<body>
+<div class="frame"><div class="shell">
+  <div class="menuov" id="menuOv" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+    <div class="mtop"><svg xmlns="http://www.w3.org/2000/svg" viewBox="46 55 305 262" class="logo" role="img" aria-label="ApexSolutions"><path fill="#1d5ff3" d="M250 97 350 316.5H150z"/><path fill="#f5f6f1" d="M170 72 293.5 316.5H46.5z"/><path fill="#e7e8e3" d="M170 72 204.5 140h-69z"/><circle cx="170" cy="73" r="18" fill="#b8ec1e"/></svg><button type="button" class="mpill" id="menuClose">Close</button></div>
+    <nav class="mnav" aria-label="Admin navigation">
+      <button class="ml on" data-view="dashboard" type="button">dashboard</button>
+      <button class="ml" data-view="leads" type="button">leads &amp; orders<span class="badge hidden" id="newDot"></span></button>
+      <button class="ml" data-view="metrics" type="button">business metrics</button>
+      <button class="ml" data-view="projects" type="button">projects</button>
+      <button class="ml" data-view="site" type="button">site text</button>
+      <button class="ml" data-view="services" type="button">services</button>
+      <button class="ml" data-view="courses" type="button">courses</button>
+      <a class="ml" href="https://apexsolutions.co.ke/" target="_blank" rel="noopener">view website</a>
+      <a class="ml" href="#" onclick="fetch('/api/admin/auth/logout',{method:'POST',headers:{'x-apex-admin':'1'}}).then(()=>location.reload());return false">sign out</a>
+    </nav>
+    <p class="mfoot">ApexSolutions admin</p>
+  </div>
+
+  <main class="main">
+    <header class="top">
+      <a class="toplogo" href="/admin" aria-label="ApexSolutions dashboard"><svg xmlns="http://www.w3.org/2000/svg" viewBox="46 55 305 262" class="logo" aria-hidden="true"><path fill="#1d5ff3" d="M250 97 350 316.5H150z"/><path fill="#0a0b0c" d="M170 72 293.5 316.5H46.5z"/><path fill="#2a2d32" d="M170 72 204.5 140h-69z"/><circle cx="170" cy="73" r="18" fill="#b8ec1e"/></svg></a>
+      <div class="sp"></div>
+      <button class="ib" type="button" id="copyTop" title="Copy quote link" aria-label="Copy quote link"><svg viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></button>
+      <span class="whoTxt" id="who"></span>
+      <button type="button" class="mpill" id="menuOpen" aria-haspopup="dialog">Menu</button>
+    </header>
+
+    <div id="sessionBanner" class="banner warn hidden"><strong>Your sign-in has expired.</strong> Your changes were not lost from the form. <a href="/admin" onclick="location.reload();return false">Reload to sign in again</a></div>
+    <div id="demoBanner" class="banner info hidden"><strong>Preview mode.</strong> This file was opened directly, so it is showing sample data. On the live admin site it shows your real leads, orders and projects.</div>
+    <label class="search" for="searchBox"><input id="searchBox" type="search" placeholder="Search leads by name, email or service" autocomplete="off"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></label>
+
+    <!-- ===== Dashboard ===== -->
+    <section id="view-dashboard">
+      <div class="cols">
+        <div>
+          <h2 class="sec">Your progress</h2>
+          <div class="prog">
+            <article class="pcard c1"><div class="ico"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div><span class="dots">•••</span>
+              <div class="tt">Quote requests completed</div><div class="pbar"><span id="p1bar"></span></div><div class="prow"><span id="p1txt">0 / 0 leads</span><span id="p1pct">0%</span></div></article>
+            <article class="pcard c2"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg></div><span class="dots">•••</span>
+              <div class="tt">Orders delivered</div><div class="pbar"><span id="p2bar"></span></div><div class="prow"><span id="p2txt">0 / 0 orders</span><span id="p2pct">0%</span></div></article>
+          </div>
+
+          <h2 class="sec">Latest projects</h2>
+          <div class="arts" id="artList"><div class="empty">Loading…</div></div>
+
+          <div class="hero">
+            <h1 id="heroText">Loading your dashboard…</h1>
+            <button class="pill" type="button" id="heroBtn" data-view="leads" data-filter="all">Review leads</button>
+            <svg class="hero-art" viewBox="0 0 380 190" preserveAspectRatio="xMaxYMid meet" aria-hidden="true">
+              <circle cx="300" cy="70" r="62" fill="#fff" opacity=".35"/>
+              <rect x="190" y="120" width="170" height="26" rx="8" fill="#17122f"/>
+              <rect x="205" y="146" width="150" height="26" rx="8" fill="#fff"/>
+              <rect x="180" y="172" width="180" height="26" rx="8" fill="#ff7fe0"/>
+              <rect x="225" y="46" width="104" height="72" rx="14" fill="#fff"/>
+              <path d="M247 82l14 14 28-30" fill="none" stroke="#17122f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="206" cy="40" r="8" fill="#ff7fe0"/><circle cx="352" cy="30" r="5" fill="#17122f"/>
+              <path d="M338 96l5 11 11 5-11 5-5 11-5-11-11-5 11-5z" fill="#ff7fe0"/>
+            </svg>
+          </div>
+        </div>
+
+        <aside>
+          <h2 class="sec">Recent leads</h2>
+          <div id="recent"><div class="empty">Loading…</div></div>
+          <div class="linkcard">
+            <b>Your quote link</b>
+            <p>Send this to clients to open the Get Quote page. Prefill the service with <code>/quote?service=Website%20Design</code>.</p>
+            <div class="copy"><input id="quoteLink" readonly><button type="button" class="pill sm ghost" id="copyQuote">Copy</button></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===== Leads ===== -->
+    <section id="view-leads" class="hidden">
+      <div class="panel">
+        <h2>Leads &amp; orders</h2>
+        <p class="muted">Quote requests are saved automatically as customers progress through the form. Abandoned leads are detected after 30 minutes of inactivity. When a lead has an order, set its delivery status here and the customer sees it in their account.</p>
+        <div class="toolbar">
+          <div><label for="leadFilter">Filter leads</label><select id="leadFilter"><option value="all">All leads</option><option>new</option><option>in_progress</option><option>abandoned</option><option>completed</option><option>contacted</option><option>converted</option><option>not_interested</option></select></div>
+          <button type="button" class="pill sm ghost" id="refreshLeads">Refresh leads</button>
+        </div>
+        <div id="leadStats" class="hint"></div>
+        <div id="leads"></div>
+      </div>
+    </section>
+
+    <!-- ===== Business metrics =====
+         Revenue and customer analysis worked out from receipts uploaded by hand.
+         The logic lives in the "BUSINESS METRICS" section of the script at the bottom of this file. -->
+    <section id="view-metrics" class="hidden">
+      <!-- Panel 1: period picker, action buttons, status note and the six summary cards -->
+      <div class="panel">
+        <h2>Business metrics</h2>
+        <p class="muted">Revenue is worked out from the receipts you upload on this page. Add a receipt each time a customer pays, and you can see who your best customers are, which services earn the most and how revenue moves month by month. Everything below follows the period you choose, and Export to Excel downloads the same figures.</p>
+        <div class="toolbar">
+          <div class="pfield"><label for="mRange">Period</label><select id="mRange" class="linesel"><option value="all">All time</option><option value="month">This month</option><option value="lastmonth">Last month</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="year">This year</option><option value="lastyear">Last year</option><option value="custom">Custom dates</option></select></div>
+          <!-- From and To only show when "Custom dates" is chosen -->
+          <div id="mFromWrap" class="hidden"><label for="mFrom">From</label><input id="mFrom" type="date"></div>
+          <div id="mToWrap" class="hidden"><label for="mTo">To</label><input id="mTo" type="date"></div>
+          <!-- The three buttons stay in one row and shrink on small screens -->
+          <div class="mactions">
+            <button type="button" class="pill sm" id="mUploadJump">Upload a receipt</button>
+            <button type="button" class="pill sm ghost" id="mExport">Export to Excel</button>
+            <button type="button" class="pill sm ghost" id="mRefresh">Refresh</button>
+          </div>
+        </div>
+        <div id="mNote" class="hint hidden"></div>
+        <div class="kpis" id="mKpis"></div>
+      </div>
+
+      <div class="panel">
+        <h2>Where people leave off</h2>
+        <p class="muted">The question each unfinished quote request stopped on. Covers all loaded leads, whatever period is picked above.</p>
+        <div id="mDrop"></div>
+      </div>
+
+      <!-- Panel 2: charts of revenue by month, service and payment method -->
+      <div class="panel">
+        <h2>Revenue from receipts</h2>
+        <div class="chartgrid">
+          <div class="chartbox"><h3>Revenue by month</h3><div id="mMonthly"></div></div>
+          <div>
+            <div class="chartbox" style="margin-bottom:18px"><h3>Revenue by service</h3><div id="mServices"></div></div>
+            <div class="chartbox"><h3>Revenue by payment method</h3><div id="mMethods"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 3: search, ranking and the customer table, plus delivered orders that have no receipt -->
+      <div class="panel">
+        <h2>Customer analysis</h2>
+        <p class="muted">Each customer is counted once, using their email (or the linked quote request, or their name when neither is there). <b>Repeat</b> means they have two or more receipts recorded.</p>
+        <div class="toolbar">
+          <div style="flex:1"><label for="mSearch">Find a customer or receipt</label><input id="mSearch" type="search" placeholder="Name, email, phone, receipt number or service" autocomplete="off"></div>
+          <div><label for="mSort">Rank customers by</label><select id="mSort"><option value="total">Total paid</option><option value="count">Number of receipts</option><option value="avg">Average receipt</option><option value="last">Most recent payment</option><option value="name">Name (A to Z)</option></select></div>
+        </div>
+        <div class="tscroll"><div id="mCustomers"></div></div>
+        <div id="mMissingWrap" class="hidden"><h2 class="sec" style="font-size:16px;margin:22px 0 6px">Delivered orders with no receipt yet</h2><p class="muted" style="margin:0 0 6px">These orders are marked Delivered but have no receipt recorded, so their revenue is not counted.</p><div id="mMissing"></div></div>
+      </div>
+
+      <!-- Panel 4: add or edit a receipt (the same form is used for both) -->
+      <div class="panel" id="rcPanel">
+        <h2 id="rcTitle">Upload a receipt</h2>
+        <p class="muted">Attach a photo or PDF of the receipt (optional, 8 MB or smaller) and fill in what it shows. Only the date, amount and customer are required.</p>
+        <form id="rcForm" novalidate>
+          <div class="group">
+            <h3>Customer</h3>
+            <div class="grid">
+              <div class="field wide"><label for="rcLead">Pick from your customers (optional)</label><select id="rcLead"></select></div>
+              <div class="field"><label for="rcName">Customer name</label><input id="rcName" maxlength="200" autocomplete="off"></div>
+              <div class="field"><label for="rcEmail">Customer email</label><input id="rcEmail" type="email" maxlength="200" autocomplete="off"></div>
+              <div class="field"><label for="rcPhone">Customer phone</label><input id="rcPhone" maxlength="60" autocomplete="off"></div>
+              <div class="field"><label for="rcService">Service paid for</label><input id="rcService" maxlength="200" list="rcServices" autocomplete="off"><datalist id="rcServices"></datalist></div>
+            </div>
+          </div>
+          <div class="group">
+            <h3>Payment</h3>
+            <div class="grid4">
+              <div class="field"><label for="rcDate">Receipt date</label><input id="rcDate" type="date" required></div>
+              <div class="field"><label for="rcAmount">Amount (KES)</label><input id="rcAmount" inputmode="decimal" placeholder="e.g. 25,000" autocomplete="off" required></div>
+              <div class="field"><label for="rcMethod">Payment method</label><select id="rcMethod"></select></div>
+              <div class="field"><label for="rcNo">Receipt number</label><input id="rcNo" maxlength="60" autocomplete="off"></div>
+              <div class="field wide"><label for="rcRef">Payment reference (M-Pesa code, bank reference)</label><input id="rcRef" maxlength="80" autocomplete="off"></div>
+              <div class="field wide"><label for="rcNotes">Notes</label><textarea id="rcNotes" maxlength="2000" style="min-height:70px"></textarea></div>
+            </div>
+          </div>
+          <div class="group">
+            <h3>Receipt file</h3>
+            <label class="drop" id="rcDrop" for="rcFile"><span class="dthumb" id="rcThumb">FILE</span><span><b id="rcDropTitle">Choose a photo or PDF, or drop it here</b><small id="rcDropSub">JPG, PNG, WebP, GIF or PDF, up to 8 MB</small></span><input id="rcFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif,application/pdf"></label>
+            <div id="rcCurrent" class="hidden" style="margin-top:10px;font-size:13px"></div>
+          </div>
+          <div class="savebar"><button type="submit" class="pill" id="rcSave">Save receipt</button><button type="button" class="pill ghost" id="rcCancel" hidden>Cancel editing</button><span class="status" id="rcMsg" role="status"></span></div>
+        </form>
+      </div>
+
+      <!-- Panel 5: every receipt in the chosen period -->
+      <div class="panel">
+        <h2>Receipts</h2>
+        <p class="muted" id="rcCount"></p>
+        <div class="tscroll"><div id="rcTable"></div></div>
+        <div class="savebar"><button type="button" class="pill sm ghost hidden" id="rcMore">Show more</button></div>
+      </div>
+    </section>
+
+    <!-- ===== Projects ===== -->
+    <section id="view-projects" class="hidden">
+      <div class="pv-split">
+      <div class="panel">
+        <h2>Project manager</h2>
+        <p class="muted">Create a complete project case study. Published projects automatically appear in your website portfolio.</p>
+        <div class="hint" style="margin-top:14px">Up to 20 sections per project. Screenshots: JPG, PNG, WebP or GIF, up to 8 per section and 8 MB each. Video: MP4 or WebM, up to 80 MB each, stored in Cloudflare R2.</div>
+        <form id="projectForm" style="margin-top:22px"><div class="grid">
+          <input type="hidden" name="projectId">
+          <div class="field"><label>Project title *</label><input name="title" required placeholder="e.g. Client Website"></div>
+          <div class="field"><label>Category</label><select name="category"><option>Web</option><option>Blog</option><option>E-commerce</option><option>Software</option><option>Automation</option><option>Cloud</option><option>Other</option></select></div>
+          <div class="field wide"><label>Label above the title (optional)</label><input name="eyebrow" maxlength="80" placeholder="e.g. Case study · Blog website. Leave empty to use Case study · category."></div>
+          <div class="field"><label>Client / location</label><input name="client" placeholder="Client name · Nairobi"></div>
+          <div class="field"><label>Live project URL (optional)</label><input name="link" type="url" placeholder="https://example.com"></div>
+          <div class="field"><label style="display:flex;align-items:center;gap:8px"><input name="featured" type="checkbox" value="true" style="width:auto">Featured project</label></div>
+          <div class="field wide"><label>Project description *</label><textarea name="description" required placeholder="Describe the project, what was delivered and its purpose."></textarea></div>
+          <div class="field wide"><label>Challenge faced</label><textarea name="challenge" placeholder="What problem, gap or business challenge did the client face?"></textarea></div>
+          <div class="field wide"><label>Solution delivered</label><textarea name="solution" placeholder="Explain how your work addressed the challenge."></textarea></div>
+        </div>
+        <div class="group" id="secGroup"><h3>Page sections</h3><small>Build the project page the way visitors will read it: each section has a heading, a short caption and screenshots or a video. They appear in this order, under the introduction and challenge / solution text.</small>
+          <div id="secList"></div>
+          <div class="addbar"><button type="button" class="pill sm ghost" data-addsec="image">+ Screenshots section</button><button type="button" class="pill sm ghost" data-addsec="video">+ Video section</button></div>
+          <div class="presets"><span>Quick start:</span><span id="presetBtns"></span></div>
+          <div class="progress"><span id="uploadProgress"></span></div><small id="uploadProgressText"></small></div>
+        <div class="group"><h3>Client testimonial</h3><small>Only publish genuine feedback you have permission to share.</small><div class="field" style="margin-top:12px"><label>Testimonial</label><textarea name="testimonial" placeholder="What did the client say about the project or experience?"></textarea></div><div class="grid"><div class="field"><label>Client name</label><input name="testimonialBy" placeholder="Client name"></div><div class="field"><label>Role / business</label><input name="testimonialRole" placeholder="Founder, Company"></div></div></div>
+        <button class="pill" id="saveBtn">Publish project</button> <button type="button" class="pill ghost hidden" id="cancelEdit">Cancel edit</button><span class="status" id="saveMsg"></span></form>
+      </div>
+      <aside class="pv-panel" aria-label="Project page preview"><div class="pv-head"><b>How your project page will look</b><small>Updates as you edit. Not live until you publish.</small></div><div class="pv-body" id="pvBody"><iframe id="pvFrame" title="Project page preview"></iframe></div></aside>
+      </div>
+      <div class="panel"><h2>Published projects</h2><div id="projects"></div></div>
+    </section>
+
+    <!-- ===== Site text ===== -->
+    <section id="view-site" class="hidden">
+      <div class="panel">
+        <h2>Site text</h2>
+        <p class="tip" id="siteDemo" hidden>Preview mode: open the live admin site to edit the website.</p>
+        <p class="tip">Switch on <b>Edit text</b>, click any heading, paragraph or button label on the page below, type the new wording and press Enter. Then press <b>Save changes</b> and it goes live straight away. The same wording elsewhere on the site (for example a menu link repeated in the footer) changes with it. Services, courses and projects are edited from their own screens.</p>
+        <div class="toolbar sitebar">
+          <div><label for="sitePage">Page</label><select id="sitePage"><option value="home">Home</option><option value="about">About</option><option value="services">Services</option><option value="elearning">E-learning</option><option value="contact">Contact</option><option value="book">Get Quote</option><option value="privacy">Privacy Policy</option><option value="terms">Terms of Service</option><option value="iceydrops">Case study: Icey Drops</option><option value="bmev">Case study: BM EV</option><option value="apexsite">Case study: ApexSolutions</option></select></div>
+          <button type="button" class="pill sm ghost" id="siteEditToggle">Edit text: off</button>
+          <button type="button" class="pill sm" id="siteSave" disabled>Save changes</button>
+          <button type="button" class="pill sm ghost" id="siteDiscard" hidden>Discard</button>
+          <span class="status" id="siteMsg"></span>
+        </div>
+        <div class="siteframe"><iframe id="siteFrame" title="Website preview"></iframe></div>
+      </div>
+      <div class="panel">
+        <h2>Saved wording changes</h2>
+        <p class="tip">Every change you have saved. Revert puts the original wording back.</p>
+        <div id="savedEdits"><div class="empty">Loading…</div></div>
+      </div>
+      <div class="panel">
+        <h2>Page titles &amp; search description</h2>
+        <p class="tip">The title shown on the browser tab for each page, and the description search engines show for the home page. Leave a box empty to keep the original.</p>
+        <form id="titlesForm"><div class="grid" id="titlesGrid"></div>
+          <div class="savebar"><button class="pill sm" type="submit">Save titles</button><button class="pill sm ghost" type="button" id="titlesReset">Reset to original</button><span class="status" id="titlesMsg"></span></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===== Services ===== -->
+    <section id="view-services" class="hidden">
+      <div class="panel">
+        <h2>Services</h2>
+        <p class="tip" id="svcDemo" hidden>Preview mode: open the live admin site to edit services.</p>
+        <p class="tip">These appear on the home page and the Services page, and in the Get Quote form (with the price shown there). Untick <b>Show on website</b> to keep a service only in the quote form.</p>
+        <div id="svcList"></div>
+        <div class="savebar"><button type="button" class="pill sm ghost" id="svcAdd">+ Add service</button><button type="button" class="pill sm" id="svcSave">Save services</button><button type="button" class="pill sm ghost" id="svcReset">Reset to original</button><span class="status" id="svcMsg"></span></div>
+      </div>
+    </section>
+
+    <!-- ===== Courses ===== -->
+    <section id="view-courses" class="hidden">
+      <div class="panel" id="courseListPanel">
+        <h2>E-learning courses</h2>
+        <p class="tip" id="courseDemo" hidden>Preview mode: open the live admin site to edit courses.</p>
+        <p class="tip">The courses shown on the E-learning page. Edit a course to change its wording, what students learn and the lesson plan. Changes go live when you press <b>Save courses</b>.</p>
+        <div id="courseList"></div>
+        <div class="savebar"><button type="button" class="pill sm ghost" id="courseAdd">+ Add course</button><button type="button" class="pill sm" id="courseSave">Save courses</button><button type="button" class="pill sm ghost" id="courseReset">Reset to original</button><a class="link" href="https://apexsolutions.co.ke/#elearning" target="_blank" rel="noopener">View E-learning page</a><span class="status" id="courseMsg"></span></div>
+      </div>
+      <div class="panel hidden" id="courseEditPanel"></div>
+    </section>
+
+  </main>
+</div></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DEMO=location.protocol==='file:';
+const STATUSES=['new','in_progress','abandoned','completed','contacted','converted','not_interested'];
+const ORDER_STATUSES=[['requested','Requested'],['in_progress','In progress'],['delivered','Delivered']];
+const AVA=['#7f74e0','#ff7fe0','#3aa6d9','#f29a3b','#19a974','#a06be0'];
+let editingId=null,allLeads=[],allProjects=[],searchText='',currentView='dashboard';
+
+/* ---------- sample data for preview (file:// only) ---------- */
+function demoLeads(){const n=Date.now(),d=86400000,mk=(i,f,l,sv,st,os,ago,fu)=>({id:'demo'+i,first_name:f,last_name:l,email:f.toLowerCase()+'@example.com',phone:'+2547123456'+i+'0',whatsapp_number:'',location:'Nairobi',service:sv,message:'We would like a modern site for our business with online bookings and a simple admin.',step:{abandoned:'password',in_progress:'location',new:'agree'}[st]||'agree',completed_at:['abandoned','in_progress'].includes(st)?null:new Date(n-ago*d).toISOString(),status:st,order_status:os,consent_followup:true,notes:'',follow_up_at:fu?new Date(n+fu*d).toISOString():null,created_at:new Date(n-ago*d).toISOString(),updated_at:new Date(n-ago*d).toISOString()});
+ return [mk(1,'Amina','Otieno','Website Design & Development','completed','requested',0.2,1),mk(2,'Brian','Mwangi','E-commerce & Online Stores','completed','in_progress',2,2),mk(3,'Cynthia','Njeri','Process Automation','completed','delivered',9),mk(4,'David','Kamau','Cloud, Hosting & Email','abandoned',null,12),mk(5,'Esther','Wanjiru','Custom Software & Web Apps','completed','delivered',33),mk(6,'Farouk','Hassan','Website Design & Development','new',null,0.05),mk(7,'Grace','Achieng','Digital Skills Course / Training','completed','in_progress',61),mk(8,'Hillary','Kiptoo','Website Design & Development','abandoned',null,95),mk(9,'Irene','Mutua','E-commerce & Online Stores','completed','delivered',130),mk(10,'James','Ouma','Something else','contacted',null,160)];}
+function demoProjects(){return [{id:'p1',slug:'p1',title:'Icey Drops & Refill',category:'E-commerce',client:'Ongata Rongai',eyebrow:'Case study · Online ordering',description:'A purified drinking water station that refills bottles and delivers to homes and offices.',challenge:'No online presence and no easy way to order.',solution:'A website where customers choose bottles, pin their location and send the order on WhatsApp.',images:[],video:'x',featured:true,testimonials:[],sections:[{id:'a1',heading:'A clear first impression',caption:'The home page says what the business does and where, with quick links to order.',type:'image',media:[]},{id:'a2',heading:'Products and delivery terms',caption:'20L, 10L and 5L options, each showing its delivery or pickup terms.',type:'image',media:[]},{id:'a3',heading:'See an order being made',caption:'A walkthrough from adding to cart to pinning the location.',type:'video',media:[]}]},{id:'p2',slug:'p2',title:'BM EV Solutions: a website for an EV business',category:'Web',client:'Nairobi',images:[],video:'',featured:false,testimonials:[{}]},{id:'p3',slug:'p3',title:'Client Portal',category:'Software',client:'Mombasa',images:[],video:'',featured:false,testimonials:[]}];}
+
+/* ---------- plumbing ---------- */
+function headers(){return {'X-Apex-Admin':'1'}}
+function sessionExpired(){$('#sessionBanner').classList.remove('hidden');window.scrollTo({top:0})}
+function ago(iso){const s=(Date.now()-new Date(iso))/1000;if(s<90)return 'just now';if(s<3600)return Math.round(s/60)+' min ago';if(s<86400)return Math.round(s/3600)+' hr ago';if(s<86400*30)return Math.round(s/86400)+' days ago';return new Date(iso).toLocaleDateString()}
+function leadName(x){return((x.first_name||'')+' '+(x.last_name||'')).trim()||'Unnamed prospect'}
+function avaDot(x,i){const n=leadName(x);return `<div class="ava" style="background:${AVA[(n.charCodeAt(0)+i)%AVA.length]}">${esc(n[0].toUpperCase())}</div>`}
+const label=v=>String(v).replace(/_/g,' ');
+const cap=v=>{v=label(v);return v[0].toUpperCase()+v.slice(1)};
+
+async function loadMe(){
+  if(DEMO){$('#who').textContent='demo@apexsolutions.co.ke';return}
+  try{const r=await fetch('/api/admin/me',{headers:headers()});if(r.ok){const d=await r.json();$('#who').textContent=d.email}else sessionExpired()}catch(e){sessionExpired()}
+}
+
+/* ---------- navigation ---------- */
+function openMenu(){$('#menuOv').hidden=false;document.body.style.overflow='hidden';$('#menuClose').focus()}
+function closeMenu(){const o=$('#menuOv');if(o&&!o.hidden){o.hidden=true;document.body.style.overflow='';$('#menuOpen').focus()}}
+$('#menuOpen').addEventListener('click',openMenu);$('#menuClose').addEventListener('click',closeMenu);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+function setView(v,filter){
+  currentView=v;closeMenu();
+  $$('[id^="view-"]').forEach(s=>s.classList.toggle('hidden',s.id!=='view-'+v));
+  $$('.ml[data-view]').forEach(b=>b.classList.toggle('on',b.dataset.view===v));
+  if(filter)$('#leadFilter').value=filter;
+  if(v==='leads')renderLeads();
+  if(v==='metrics')initMetrics();
+  if(v==='site')initSite();if(v==='services')initServices();if(v==='courses')initCourses();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b&&!b.matches('a')){if(b.dataset.search!=null){searchText=b.dataset.search;$('#searchBox').value=searchText}setView(b.dataset.view,b.dataset.filter)}});
+
+/* ---------- dashboard ---------- */
+const ART_SVG=i=>{const c=[['#ece9fb','#c3bdf5','#17122f'],['#ffe9d3','#ffb36b','#17122f'],['#ffe1f6','#ff7fe0','#17122f']][i%3];return `<svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="150" fill="${c[0]}"/><circle cx="210" cy="70" r="52" fill="${c[1]}"/><rect x="60" y="40" width="96" height="70" rx="14" fill="#fff"/><rect x="74" y="58" width="52" height="7" rx="3.5" fill="${c[2]}"/><rect x="74" y="74" width="68" height="7" rx="3.5" fill="${c[1]}"/><rect x="74" y="90" width="38" height="7" rx="3.5" fill="${c[0]}"/></svg>`};
+function setBar(id,done,total){const pct=total?Math.round(done/total*100):0;$('#'+id+'pct').textContent=pct+'%';$('#'+id+'bar').style.width=pct+'%'}
+function drawStats(){
+  renderDropoff();
+  const L=allLeads,total=L.length,completed=L.filter(x=>['completed','contacted','converted'].includes(x.status)).length;
+  const orders=L.filter(x=>x.order_status),delivered=orders.filter(x=>x.order_status==='delivered').length,open=orders.length-delivered;
+  const fresh=L.filter(x=>x.status==='new').length;
+  setBar('p1',completed,total);$('#p1txt').textContent=completed+' / '+total+' leads';
+  setBar('p2',delivered,orders.length);$('#p2txt').textContent=delivered+' / '+orders.length+' orders';
+  ['#newDot'].forEach(s=>$(s).classList.toggle('hidden',!fresh));
+  // hero message
+  const bits=[];
+  if(fresh)bits.push(`<b>${fresh} new quote ${fresh===1?'request is':'requests are'}</b> waiting for you`);
+  if(open)bits.push(`<b>${open} ${open===1?'order':'orders'}</b> to deliver`);
+  $('#heroText').innerHTML=bits.length?(bits.join(' and ')+'.'):(total?'You are all caught up. <b>Nothing is waiting</b> right now.':'No quote requests yet. Share your quote link to get started.');
+  $('#heroBtn').dataset.filter=fresh?'new':'all';
+  $('#heroBtn').textContent=fresh?'Review new leads':'Open leads';
+  drawRecent();
+}
+function drawArts(){
+  const rows=allProjects.slice(0,2);
+  $('#artList').innerHTML=rows.length?rows.map((p,i)=>`<button type="button" class="art" data-view="projects"><div class="pic">${p.images?.[0]?`<img src="${esc(p.images[0])}" alt="">`:ART_SVG(i)}</div><div class="tx"><b>${esc(p.title)}</b><small><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2.5"/></svg>${esc(p.category||'Project')}<span>•</span>${(p.images||[]).length} image(s)${p.video?'<span>•</span>Video':''}</small></div></button>`).join(''):'<div class="empty">No projects published yet. Add your first one in Projects.</div>';
+}
+function drawRecent(){
+  const rows=allLeads.slice(0,2);
+  $('#recent').innerHTML=rows.length?rows.map((x,i)=>{
+    const st=x.order_status||x.status;
+    return `<article class="lcard"><div class="tags"><span class="tag">${esc((x.service||'No service').split(/[ &,]/)[0])}</span><span class="tag ${x.order_status==='delivered'?'t2':x.status==='abandoned'?'t4':'t3'}">${esc(cap(st))}</span></div>
+      <div class="row"><h3>${esc(leadName(x))}</h3><span class="stt">${esc(x.location||'')}</span></div>
+      <p>${esc(x.message||x.service||'No message left.')}</p>
+      <div class="meta2"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>${esc(ago(x.updated_at))}</span><span><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/></svg>${esc(x.service||'—')}</span></div>
+      <div class="lfoot"><div class="avs">${avaDot(x,i)}</div><button type="button" class="pill sm" data-view="leads" data-filter="all" data-search="${esc(leadName(x))}">Open lead</button></div></article>`}).join(''):'<div class="empty">No leads yet.</div>';
+}
+/* ---------- where people leave off ---------- */
+// Same ids and order as the quote form's "slides" list in legacy.html; update both together.
+const QSTEPS=[['first','First name'],['last','Last name'],['email','Email'],['phone','Phone number'],['waAsk','On WhatsApp?'],['waNum','WhatsApp number'],['location','Location'],['service','Service'],['message','Project details'],['password','Password'],['quote','Quote review'],['agree','Agree and send']];
+const isDone=x=>!!x.completed_at;
+const isLive=x=>!isDone(x)&&x.status==='in_progress'&&Date.now()-new Date(x.updated_at)<1800000;
+const isBlank=x=>!isDone(x)&&![x.first_name,x.last_name,x.email,x.phone,x.service,x.location,x.message].some(Boolean);
+function trail(x){
+  const path=QSTEPS.filter(([id])=>id===x.step||((id!=='waAsk'||x.phone)&&(id!=='waNum'||(x.phone&&x.phone_on_whatsapp==='no'))));
+  const at=path.findIndex(([id])=>id===x.step),done=isDone(x);
+  if(!done&&at<0)return '';
+  const text=done?'<b>Finished and sent</b>':isBlank(x)?'Opened the form but typed nothing':`${isLive(x)?'Filling it in now, on':'Left off at'} <b>${path[at][1]}</b> (question ${at+1} of ${path.length})`;
+  return `<div class="trail"><div class="segs" aria-hidden="true">${path.map(([,n],i)=>`<i title="${n}" class="${done||i<at?'done':i===at?'stop':''}"></i>`).join('')}</div>${text}</div>`;
+}
+function renderDropoff(){
+  const real=allLeads.filter(x=>!isBlank(x)),left=real.filter(x=>!isDone(x)&&!isLive(x));
+  const counts=QSTEPS.map(([id])=>left.filter(x=>x.step===id).length),max=Math.max(...counts);
+  const worst=QSTEPS.filter((s,i)=>max&&counts[i]===max).map(s=>s[1]),pct=n=>left.length?Math.round(n/left.length*100):0;
+  const foot=`<p class="hint">${real.filter(isDone).length} finished and sent · ${real.filter(isLive).length} filling it in now · ${allLeads.length-real.length} blank visits not counted</p>`;
+  $('#mDrop').innerHTML=(max?`<p class="drophead">Most people leave at <b>${worst.join(' and ')}</b>: ${max} of ${left.length} unfinished requests${worst.length>1?' each':''} (${pct(max)}%).</p>`+QSTEPS.map(([,n],i)=>`<div class="drow${counts[i]===max?' top':''}"><span>${n}</span><div class="bar"><span style="width:${counts[i]/max*100}%"></span></div><em>${counts[i]} · ${pct(counts[i])}%</em></div>`).join(''):'<p class="muted">No unfinished quote requests yet.</p>')+foot;
+}
+
+/* ---------- leads ---------- */
+async function loadLeads(){
+  if(DEMO){allLeads=demoLeads();drawStats();renderLeads();return}
+  let r;try{r=await fetch('/api/admin/leads',{headers:headers()})}catch(e){sessionExpired();return}
+  if(r.status===401||r.status===403){sessionExpired();return}
+  const rows=await r.json();if(!r.ok){$('#leads').textContent=rows.error||'Could not load leads';return}
+  allLeads=rows;drawStats();renderLeads();
+}
+function renderLeads(){
+  const rows=allLeads,f=$('#leadFilter').value,q=searchText.toLowerCase();
+  let filtered=f==='all'?rows:rows.filter(x=>x.status===f);
+  if(q)filtered=filtered.filter(x=>[leadName(x),x.email,x.phone,x.service,x.location,x.message].join(' ').toLowerCase().includes(q));
+  const counts=rows.reduce((o,x)=>(o[x.status]=(o[x.status]||0)+1,o),{});
+  $('#leadStats').textContent='Total: '+rows.length+' · New: '+(counts.new||0)+' · In progress: '+(counts.in_progress||0)+' · Abandoned: '+(counts.abandoned||0)+' · Completed: '+(counts.completed||0)+' · Converted: '+(counts.converted||0);
+  $('#leads').innerHTML=filtered.length?filtered.map((x,i)=>{
+    const details={phone:x.phone,whatsapp:x.whatsapp_number,email:x.email,location:x.location,service:x.service,message:x.message,last_step:x.step,consented_to_followup:x.consent_followup,started:x.created_at,last_updated:x.updated_at,follow_up_at:x.follow_up_at};
+    return `<article class="lead"><div><div class="head">${avaDot(x,i)}<div><strong>${esc(leadName(x))}</strong><div class="meta">${esc(x.email||'No email')} · ${esc(x.phone||'No phone')}<br>${esc(x.service||'Service not selected')} · Updated: ${esc(new Date(x.updated_at).toLocaleString())}</div></div></div>${trail(x)}
+      <details><summary>View captured information</summary><pre>${esc(JSON.stringify(details,null,2))}</pre><label>Internal notes</label><textarea data-notes="${esc(x.id)}">${esc(x.notes||'')}</textarea><div style="margin-top:8px"><label>Follow-up date</label><input data-follow="${esc(x.id)}" type="datetime-local" value="${x.follow_up_at?esc(new Date(x.follow_up_at).toISOString().slice(0,16)):''}" style="max-width:260px"></div><button type="button" class="pill sm ghost" data-savelead="${esc(x.id)}" style="margin-top:10px">Save notes</button></details></div>
+      <div class="actions"><label>Lead <select data-status="${esc(x.id)}">${STATUSES.map(v=>`<option value="${v}" ${x.status===v?'selected':''}>${label(v)}</option>`).join('')}</select></label>${x.order_status?`<label>Delivery <select data-order="${esc(x.id)}">${ORDER_STATUSES.map(([v,l])=>`<option value="${v}" ${x.order_status===v?'selected':''}>${l}</option>`).join('')}</select></label>`:''}<a href="mailto:${encodeURIComponent(x.email||'')}?subject=${encodeURIComponent('Your ApexSolutions quote request')}">Email</a>${x.phone?`<a href="https://wa.me/${encodeURIComponent(x.phone.replace(/\D/g,''))}" target="_blank" rel="noopener">WhatsApp</a>`:''}</div></article>`}).join(''):'<p class="muted">No leads in this view yet.</p>';
+}
+$('#leadFilter').onchange=renderLeads;$('#refreshLeads').onclick=loadLeads;
+$('#searchBox').addEventListener('input',e=>{searchText=e.target.value.trim();if(searchText&&currentView!=='leads')setView('leads','all');else if(currentView==='leads')renderLeads()});
+async function patchLead(id,body){
+  if(DEMO){const l=allLeads.find(x=>x.id===id);if(l){if(body.orderStatus)l.order_status=body.orderStatus;if(body.status)l.status=body.status}drawStats();return true}
+  const r=await fetch('/api/admin/leads/'+encodeURIComponent(id),{method:'PATCH',headers:{...headers(),'Content-Type':'application/json'},body:JSON.stringify(body)});return r.ok;
+}
+$('#leads').onchange=async e=>{
+  const oid=e.target.dataset.order;
+  if(oid){if(!await patchLead(oid,{orderStatus:e.target.value}))alert('Could not update delivery status.');else loadLeads();return}
+  const id=e.target.dataset.status;if(!id)return;
+  if(!await patchLead(id,{status:e.target.value}))alert('Could not update lead status.');else loadLeads();
+};
+$('#leads').onclick=async e=>{
+  const id=e.target.dataset.savelead;if(!id)return;
+  const notes=document.querySelector(`[data-notes="${CSS.escape(id)}"]`).value,follow=document.querySelector(`[data-follow="${CSS.escape(id)}"]`).value;
+  if(DEMO){e.target.textContent='Saved';return}
+  const r=await fetch('/api/admin/leads/'+encodeURIComponent(id),{method:'PATCH',headers:{...headers(),'Content-Type':'application/json'},body:JSON.stringify({notes,followUpAt:follow?new Date(follow).toISOString():null})});
+  if(!r.ok)alert('Could not save lead details.');else{e.target.textContent='Saved';loadLeads()}
+};
+
+/* ---------- projects ---------- */
+async function load(){
+  if(DEMO){allProjects=demoProjects()}else{try{const r=await fetch('/api/projects');allProjects=await r.json()}catch(e){allProjects=[]}}
+  $('#projects').innerHTML=allProjects.length?allProjects.map(p=>`<div class="project">${p.images?.[0]?`<img src="${esc(p.images[0])}" alt="">`:'<div class="ph"></div>'}<div class="info"><strong>${esc(p.title)}</strong><span class="muted">${esc(p.category)} · ${esc(p.client||'No client listed')}</span><div class="muted">${(p.images||[]).length} image(s) · ${p.video?'Video included':'No video'} · ${(p.testimonials||[]).length} testimonial(s)</div><a class="link" href="https://apexsolutions.co.ke/project/${encodeURIComponent(p.slug)}" target="_blank" rel="noopener">View case study ↗</a></div><button class="pill sm ghost" data-edit="${esc(p.id)}">Edit</button><button class="pill danger" data-delete="${esc(p.id)}">Delete</button></div>`).join(''):'<p class="muted">No projects added yet.</p>';
+  drawArts();drawStats();
+}
+function uploadVideo(file,projectId,onProgress){return new Promise((resolve,reject)=>{const xhr=new XMLHttpRequest();xhr.open('PUT','/api/admin/uploads/video'+(projectId?'?projectId='+encodeURIComponent(projectId):''));xhr.setRequestHeader('Content-Type',file.type);xhr.setRequestHeader('X-Apex-Admin','1');xhr.upload.onprogress=e=>{if(e.lengthComputable)onProgress(Math.round(e.loaded/e.total*100))};xhr.onload=()=>{let d={};try{d=JSON.parse(xhr.responseText)}catch(e){}if(xhr.status>=200&&xhr.status<300&&d.key)resolve(d);else if(xhr.status===401||xhr.status===403){sessionExpired();reject(new Error('Your sign-in expired. Reload the page to sign in again.'))}else reject(new Error(d.error||('Video upload failed ('+xhr.status+').')))};xhr.onerror=()=>{sessionExpired();reject(new Error('Video upload failed. Check your connection, or reload to sign in again.'))};xhr.send(file)})}
+/* ---------- page sections builder ---------- */
+let secs=[];
+const newId=()=>'s'+Math.random().toString(36).slice(2,10);
+const PRESETS=[['A clear first impression','The home page says what the business does and where.','image'],['Products and services','What the website offers, page by page.','image'],['A simple cart','How customers choose and order.','image'],['See it in use','A walkthrough from start to finish.','video'],['Reasons to choose us','Key benefits laid out so visitors can scan them quickly.','image'],['Customer reviews','How customers can leave feedback.','image']];
+$('#presetBtns').innerHTML=PRESETS.map((p,i)=>`<button type="button" class="pre" data-preset="${i}">${esc(p[0])}</button>`).join(' ');
+function addSection(type,preset){secs.push({id:newId(),heading:preset?preset[0]:'',caption:preset?preset[1]:'',type:preset?preset[2]:type,media:[],files:[],videoFile:null});renderSecs();const last=$('#secList').lastElementChild;if(last)last.scrollIntoView({behavior:'smooth',block:'nearest'})}
+function sectionsFromProject(p){
+  if(p.sections&&p.sections.length)return p.sections.map(x=>({id:x.id||newId(),heading:x.heading||'',caption:x.caption||'',type:x.type==='video'?'video':'image',media:[...(x.media||[])],files:[],videoFile:null}));
+  /* Older projects: turn the fixed screenshot groups and video into sections so nothing is lost on save. */
+  const o=[],mk=(h,type,media)=>{if(media.length)o.push({id:newId(),heading:h,caption:'',type,media:[...media],files:[],videoFile:null})};
+  mk('A clear first impression','image',p.homeImages||[]);mk('Products and services','image',p.serviceImages||[]);mk('More pages','image',p.otherImages||[]);mk('See it in action','video',p.video?[p.video]:[]);
+  return o;
+}
+function renderSecs(){
+  $('#secList').innerHTML=secs.length?secs.map((s,i)=>`<div class="sec-card" data-i="${i}">
+    <div class="sec-top"><b>Section ${i+1}</b><span class="sec-tools"><button type="button" data-act="up" ${i===0?'disabled':''} aria-label="Move up">↑</button><button type="button" data-act="down" ${i===secs.length-1?'disabled':''} aria-label="Move down">↓</button><button type="button" data-act="del" class="del">Remove section</button></span></div>
+    <div class="grid"><div class="field"><label>Heading</label><input data-f="heading" value="${esc(s.heading)}" maxlength="120" placeholder="e.g. A clear first impression"></div>
+    <div class="field"><label>Shows</label><select data-f="type"><option value="image" ${s.type==='image'?'selected':''}>Screenshots</option><option value="video" ${s.type==='video'?'selected':''}>A video</option></select></div>
+    <div class="field wide"><label>Caption</label><input data-f="caption" value="${esc(s.caption)}" maxlength="400" placeholder="One line telling the visitor what they are looking at"></div></div>
+    <div class="field"><label>${s.type==='video'?'Video (MP4 or WebM, up to 80 MB)':'Screenshots (JPG, PNG, WebP or GIF, up to 8)'}</label>
+      <input type="file" data-f="file" ${s.type==='video'?'accept="video/mp4,video/webm"':'accept="image/jpeg,image/png,image/webp,image/gif" multiple'}>
+      <div class="thumbs">${s.media.map((u,j)=>thumb(s.type,u,'rm',j,s.type==='video'?`<a class="link" href="${esc(u)}" target="_blank" rel="noopener">Current video</a>`:'')).join('')}${s.files.map((f,j)=>thumb('image',blobURL(f),'rmf',j)).join('')}${s.videoFile?thumb('video','', 'rmv',0,`<span class="muted">${esc(s.videoFile.name)} will upload when you save</span>`):''}</div></div></div>`).join('')
+    :'<p class="muted" style="margin:14px 0">No sections yet. Add screenshots or a video below, or start from a suggestion.</p>';
+  schedulePreview();
+}
+const blobs=new WeakMap();
+function blobURL(f){if(!blobs.has(f))blobs.set(f,URL.createObjectURL(f));return blobs.get(f)}
+function thumb(type,url,act,j,label){const what=type==='video'?'video':'screenshot';return `<div class="thumb ${what}">${what==='video'?label:`<img src="${esc(url)}" alt="Screenshot ${j+1}">`}<button type="button" class="thumb-x" data-act="${act}" data-j="${j}" aria-label="Remove ${what}" title="Remove ${what}">×</button></div>`}
+
+/* ---------- live preview ---------- */
+let pvTimer=0;
+function previewData(){
+  const f=$('#projectForm').elements,v=k=>f[k].value.trim(),quote=v('testimonial');
+  return {title:v('title')||'Project title',category:v('category'),eyebrow:v('eyebrow'),description:v('description'),challenge:v('challenge'),solution:v('solution'),link:v('link'),
+    testimonials:quote?[{quote,name:v('testimonialBy'),role:v('testimonialRole')}]:[],
+    sections:secs.map(s=>({heading:s.heading,caption:s.caption,type:s.type,media:s.type==='video'?(s.videoFile?[blobURL(s.videoFile)]:s.media):[...s.media,...s.files.map(blobURL)]})).filter(s=>s.heading||s.caption||s.media.length)};
+}
+function sendPreview(){$('#pvFrame').contentWindow.postMessage({type:'apex-preview',project:previewData()},DEMO?'*':location.origin)}
+function schedulePreview(){clearTimeout(pvTimer);pvTimer=setTimeout(sendPreview,200)}
+function fitPreview(){const box=$('#pvBody'),fr=$('#pvFrame'),w=box.clientWidth,h=box.clientHeight;if(!w)return;const page=w<500?w:1200,k=w/page;fr.style.width=page+'px';fr.style.height=h/k+'px';fr.style.transform='scale('+k+')'}
+/* Runs when the Projects screen first appears and whenever the preview box changes size. */
+new ResizeObserver(()=>{if(!$('#pvBody').clientWidth)return;const fr=$('#pvFrame');if(!fr.getAttribute('src'))fr.src=DEMO?'project.html#preview':'/project-preview#preview';fitPreview();sendPreview()}).observe($('#pvBody'));
+$('#projectForm').addEventListener('input',schedulePreview);
+$('#projectForm').addEventListener('change',schedulePreview);
+addEventListener('message',e=>{if(e.source===$('#pvFrame').contentWindow&&e.data?.type==='apex-preview-ready')sendPreview()});
+$('#secList').addEventListener('input',e=>{const c=e.target.closest('.sec-card');if(!c)return;const f=e.target.dataset.f;if(f==='heading'||f==='caption')secs[+c.dataset.i][f]=e.target.value});
+$('#secList').addEventListener('change',e=>{
+  const c=e.target.closest('.sec-card');if(!c)return;const s=secs[+c.dataset.i],f=e.target.dataset.f;
+  if(f==='type'){if((s.media.length||s.files.length||s.videoFile)&&!confirm('Changing what this section shows will remove its current media. Continue?')){renderSecs();return}s.type=e.target.value;s.media=[];s.files=[];s.videoFile=null;renderSecs()}
+  if(f==='file'){
+    if(s.type==='video'){s.videoFile=e.target.files[0]||null;if(s.videoFile)s.media=[]}
+    else{const add=[...e.target.files];if(s.media.length+s.files.length+add.length>8){alert('A section can have at most 8 screenshots.');renderSecs();return}s.files.push(...add)}
+    renderSecs();
+  }
+});
+$('#secList').addEventListener('click',e=>{
+  const act=e.target.dataset.act;if(!act)return;const c=e.target.closest('.sec-card'),i=+c.dataset.i;
+  if(act==='up'&&i>0)[secs[i-1],secs[i]]=[secs[i],secs[i-1]];
+  else if(act==='down'&&i<secs.length-1)[secs[i+1],secs[i]]=[secs[i],secs[i+1]];
+  else if(act==='del'){if(!confirm('Remove this section and its media from the project?'))return;secs.splice(i,1)}
+  else if(act==='rm')secs[i].media.splice(+e.target.dataset.j,1);
+  else if(act==='rmf')secs[i].files.splice(+e.target.dataset.j,1);
+  else if(act==='rmv')secs[i].videoFile=null;
+  renderSecs();
+});
+$('#secGroup').addEventListener('click',e=>{
+  const t=e.target.dataset.addsec,pr=e.target.dataset.preset;
+  if(t){if(secs.length>=20){alert('A project can have up to 20 sections.');return}addSection(t)}
+  if(pr!=null){if(secs.length>=20){alert('A project can have up to 20 sections.');return}addSection('image',PRESETS[+pr])}
+});
+
+function resetForm(){editingId=null;$('#projectForm').reset();secs=[];renderSecs();$('#saveBtn').textContent='Publish project';$('#cancelEdit').classList.add('hidden');$('#uploadProgress').style.width='0';$('#uploadProgressText').textContent=''}
+$('#projectForm').onsubmit=async e=>{e.preventDefault();if(DEMO){$('#saveMsg').textContent='Preview mode: nothing was saved.';return}
+  const b=$('#saveBtn');b.disabled=true;$('#saveMsg').textContent='Saving project…';
+  try{
+    const form=new FormData(e.target);
+    let projectId=form.get('projectId')||editingId||'';
+    const videos=secs.filter(s=>s.type==='video'&&s.videoFile);let vi=0;
+    const payload=[];
+    for(const s of secs){
+      if(s.type==='video'&&s.videoFile){
+        vi++;$('#uploadProgressText').textContent='Uploading video '+vi+' of '+videos.length+'…';
+        const up=await uploadVideo(s.videoFile,projectId,p=>{$('#uploadProgress').style.width=p+'%';$('#uploadProgressText').textContent='Video '+vi+' of '+videos.length+': '+p+'%'});
+        projectId=up.projectId;form.set('secVideoKey_'+s.id,up.key);
+      }
+      if(s.type==='image')s.files.forEach(f=>form.append('sec_'+s.id,f));
+      payload.push({id:s.id,heading:s.heading,caption:s.caption,type:s.type,media:s.media});
+    }
+    if(projectId)form.set('projectId',projectId);
+    form.set('sections',JSON.stringify(payload));
+    let r;try{r=await fetch(editingId?'/api/admin/projects/'+encodeURIComponent(editingId):'/api/admin/projects',{method:editingId?'PUT':'POST',headers:headers(),body:form})}catch(err){sessionExpired();throw new Error('Could not reach the server. If your sign-in expired, reload the page and try again.')}
+    if(r.status===401||r.status===403){sessionExpired();throw new Error('Your sign-in expired. Reload the page to sign in again.')}
+    const d=await r.json();if(!r.ok)throw new Error(d.error||'Project save failed.');
+    resetForm();$('#saveMsg').textContent='Project saved successfully.';load()
+  }catch(err){$('#saveMsg').textContent=err.message||'Upload failed.'}finally{b.disabled=false}};
+$('#projects').onclick=async e=>{
+  const editId=e.target.dataset.edit;
+  if(editId){
+    let p;if(DEMO)p=allProjects.find(x=>x.id===editId);else{const r=await fetch('/api/projects/'+encodeURIComponent(editId));if(!r.ok)return;p=await r.json()}
+    if(!p)return;const f=$('#projectForm');
+    for(const k of ['title','category','client','link','description','challenge','solution','eyebrow'])if(f.elements[k])f.elements[k].value=p[k]||'';
+    f.elements.featured.checked=!!p.featured;f.elements.projectId.value=p.id;
+    const t=p.testimonials?.[0]||{};f.elements.testimonial.value=t.quote||'';f.elements.testimonialBy.value=t.name||'';f.elements.testimonialRole.value=t.role||'';
+    editingId=p.id;secs=sectionsFromProject(p);renderSecs();$('#saveBtn').textContent='Save project changes';$('#cancelEdit').classList.remove('hidden');$('#saveMsg').textContent='Editing '+p.title+'. Reorder, edit or remove sections, then save.';window.scrollTo({top:0,behavior:'smooth'});return}
+  const id=e.target.dataset.delete;if(!id||DEMO||!confirm('Delete this project and its uploaded assets?'))return;
+  let r;try{r=await fetch('/api/admin/projects/'+encodeURIComponent(id),{method:'DELETE',headers:headers()})}catch(err){sessionExpired();return}
+  if(r.status===401||r.status===403){sessionExpired();return}load()};
+$('#cancelEdit').onclick=()=>{resetForm();$('#saveMsg').textContent=''};
+renderSecs();
+function copyLink(btn){const v=$('#quoteLink').value,done=()=>{if(btn.id==='copyQuote'){btn.textContent='Copied!';setTimeout(()=>btn.textContent='Copy',1800)}else{btn.title='Copied!';setTimeout(()=>btn.title='Copy quote link',1800)}};
+  (navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(done).catch(()=>{$('#quoteLink').select();try{document.execCommand('copy')}catch(e){}done()})}
+$('#copyQuote').onclick=e=>copyLink(e.currentTarget);$('#copyTop').onclick=e=>copyLink(e.currentTarget);
+
+
+/* ---------- website content: site text, services, courses ---------- */
+let siteData=null,siteDefaults=null,siteBusy=null;
+function siteLoad(){
+  if(siteBusy)return siteBusy;
+  siteBusy=(async()=>{
+    if(DEMO){siteData={};siteDefaults={services:[],courses:[],titles:{},arts:[]};return}
+    try{
+      const [a,b]=await Promise.all([fetch('/api/admin/site',{headers:headers()}).then(r=>{if(r.status===401||r.status===403)sessionExpired();return r.json()}),fetch('/site-defaults.json').then(r=>r.json())]);
+      siteData=a||{};siteDefaults=b;
+    }catch(e){siteData={};siteDefaults={services:[],courses:[],titles:{},arts:[]}}
+  })();
+  return siteBusy;
+}
+async function sitePut(key,value){
+  const r=await fetch('/api/admin/site/'+key,{method:'PUT',headers:{...headers(),'Content-Type':'application/json'},body:JSON.stringify({value})});
+  if(r.status===401||r.status===403)sessionExpired();
+  const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'Could not save.');
+  siteData[key]=d.value;return d.value;
+}
+async function siteDel(key){
+  const r=await fetch('/api/admin/site/'+key,{method:'DELETE',headers:headers()});
+  if(!r.ok)throw new Error('Could not reset.');delete siteData[key];
+}
+const clone=o=>JSON.parse(JSON.stringify(o));
+const msg=(sel,t,ok=true)=>{const e=$(sel);e.textContent=t;e.style.color=ok?'#19a974':'#c2188f';if(t)setTimeout(()=>{if(e.textContent===t)e.textContent=''},6000)};
+const move=(a,i,d)=>{const j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]]};
+
+/* ----- Site text ----- */
+const pending=new Map();let siteInit=false,editOn=false;
+const TITLE_LABELS={home:'Home',about:'About',services:'Services',elearning:'E-learning',contact:'Contact',book:'Get Quote',privacy:'Privacy Policy',terms:'Terms of Service',iceydrops:'Case study: Icey Drops',bmev:'Case study: BM EV',apexsite:'Case study: ApexSolutions'};
+function frameWin(){return $('#siteFrame').contentWindow}
+function framePost(m){try{frameWin().postMessage(m,location.origin)}catch(e){}}
+async function initSite(){
+  if(siteInit)return;siteInit=true;
+  await siteLoad();
+  if(DEMO){$('#siteDemo').hidden=false;$('#siteEditToggle').disabled=true}else $('#siteFrame').src='/site-preview#home';
+  renderSavedEdits();renderTitles();
+}
+function updateSiteButtons(){
+  const n=pending.size;$('#siteSave').disabled=!n;$('#siteSave').textContent=n?`Save ${n} change${n>1?'s':''}`:'Save changes';$('#siteDiscard').hidden=!n;
+}
+function renderSavedEdits(){
+  const t=siteData.texts||{},k=Object.keys(t);
+  $('#savedEdits').innerHTML=k.length?k.map(o=>`<div class="edrow"><s>${esc(o)}</s><span>→</span><b>${esc(t[o])}</b><button type="button" class="mini del" data-revert="${esc(o)}">Revert</button></div>`).join(''):'<div class="empty">No wording changes yet.</div>';
+}
+function renderTitles(){
+  const t=siteData.titles||{},d=siteDefaults.titles||{};
+  $('#titlesGrid').innerHTML=Object.keys(TITLE_LABELS).map(k=>`<div class="field"><label>${TITLE_LABELS[k]}</label><input data-title="${k}" maxlength="140" value="${esc(t[k]||'')}" placeholder="${esc(d[k]||'')}"></div>`).join('')+
+    `<div class="field wide"><label>Search description (home page)</label><textarea data-title="description" maxlength="320" placeholder="Shown under your site name in Google results">${esc(t.description||'')}</textarea></div>`;
+}
+$('#siteEditToggle').onclick=()=>{editOn=!editOn;framePost({type:'apex-edit-mode',on:editOn});$('#siteEditToggle').textContent='Edit text: '+(editOn?'on':'off');$('#siteEditToggle').classList.toggle('edit-on',editOn)};
+$('#sitePage').onchange=e=>framePost({type:'apex-goto',page:e.target.value});
+$('#siteDiscard').onclick=()=>{pending.clear();updateSiteButtons();$('#siteFrame').contentWindow.location.reload()};
+$('#siteSave').onclick=async()=>{
+  const b=$('#siteSave');b.disabled=true;
+  try{
+    const merged={...(siteData.texts||{}),...Object.fromEntries(pending)};
+    await sitePut('texts',merged);pending.clear();updateSiteButtons();renderSavedEdits();msg('#siteMsg','Saved. Your changes are live.');
+  }catch(e){msg('#siteMsg',e.message,false);updateSiteButtons()}
+};
+$('#savedEdits').onclick=async e=>{
+  const o=e.target.dataset.revert;if(o==null)return;
+  const t={...(siteData.texts||{})};delete t[o];
+  try{await sitePut('texts',t);renderSavedEdits();$('#siteFrame').contentWindow.location.reload();msg('#siteMsg','Reverted.')}catch(er){msg('#siteMsg',er.message,false)}
+};
+$('#titlesForm').onsubmit=async e=>{
+  e.preventDefault();if(DEMO)return msg('#titlesMsg','Preview mode: nothing was saved.',false);
+  const v={};$$('[data-title]').forEach(i=>{if(i.value.trim())v[i.dataset.title]=i.value.trim()});
+  try{await sitePut('titles',v);msg('#titlesMsg','Saved.')}catch(er){msg('#titlesMsg',er.message,false)}
+};
+$('#titlesReset').onclick=async()=>{if(DEMO||!confirm('Put the original page titles back?'))return;try{await siteDel('titles');renderTitles();msg('#titlesMsg','Reset.')}catch(e){msg('#titlesMsg',e.message,false)}};
+window.addEventListener('message',e=>{
+  if(e.origin!==location.origin||!$('#siteFrame')||e.source!==$('#siteFrame').contentWindow||!e.data)return;
+  const d=e.data;
+  if(d.type==='apex-editor-ready'){framePost({type:'apex-edit-mode',on:editOn})}
+  else if(d.type==='apex-edit'){
+    const saved=(siteData.texts||{})[d.original];
+    if(d.value===d.original&&saved===undefined)pending.delete(d.original);else pending.set(d.original,d.value);
+    updateSiteButtons();
+  }else if(d.type==='apex-locked')msg('#siteMsg','That part is edited from Services, Courses or Projects.',false);
+});
+
+/* ----- Services ----- */
+let svc=[],svcInit=false;
+async function initServices(){
+  if(svcInit)return;svcInit=true;await siteLoad();
+  if(DEMO)$('#svcDemo').hidden=false;
+  svc=clone(siteData.services||siteDefaults.services||[]);renderSvc();
+}
+function renderSvc(){
+  $('#svcList').innerHTML=svc.map((x,i)=>`<div class="ecard" data-i="${i}">
+    <div class="etop"><strong>${esc(x.title||'New service')}</strong><div class="tools"><button type="button" data-act="up" ${i?'':'disabled'} aria-label="Move up">↑</button><button type="button" data-act="down" ${i<svc.length-1?'':'disabled'} aria-label="Move down">↓</button><button type="button" class="del" data-act="del">Delete</button></div></div>
+    <div class="grid"><div class="field"><label>Title</label><input data-f="title" maxlength="120" value="${esc(x.title)}"></div><div class="field"><label>Label (e.g. Web, Software)</label><input data-f="tag" maxlength="30" value="${esc(x.tag)}"></div>
+    <div class="field wide"><label>Description</label><textarea data-f="desc" maxlength="500" style="min-height:70px">${esc(x.desc)}</textarea></div></div>
+    <div class="grid3"><div class="field"><label>Price in KSh (blank = no price)</label><input data-f="price" type="number" min="0" step="500" value="${x.price==null?'':x.price}"></div><div class="field"><label>Price note in quote form</label><input data-f="note" maxlength="300" value="${esc(x.note)}"></div><div class="field"><label>&nbsp;</label><label class="chk"><input type="checkbox" data-f="plus" ${x.plus?'checked':''}> Show as “From KSh …”</label></div></div>
+    <div style="display:flex;gap:22px;flex-wrap:wrap;margin-top:8px"><label class="chk"><input type="checkbox" data-f="onSite" ${x.onSite!==false?'checked':''}> Show on website</label><label class="chk"><input type="checkbox" data-f="inQuote" ${x.inQuote!==false?'checked':''}> Offer in quote form</label></div></div>`).join('')||'<div class="empty">No services yet.</div>';
+}
+$('#svcList').addEventListener('input',e=>{
+  const c=e.target.closest('[data-i]'),f=e.target.dataset.f;if(!c||!f)return;const x=svc[+c.dataset.i];
+  x[f]=e.target.type==='checkbox'?e.target.checked:f==='price'?(e.target.value===''?null:Number(e.target.value)):e.target.value;
+  if(f==='title')c.querySelector('.etop strong').textContent=x.title||'New service';
+});
+$('#svcList').addEventListener('click',e=>{
+  const a=e.target.dataset.act,c=e.target.closest('[data-i]');if(!a||!c)return;const i=+c.dataset.i;
+  if(a==='del'){if(!confirm('Delete this service?'))return;svc.splice(i,1)}else move(svc,i,a==='up'?-1:1);
+  renderSvc();
+});
+$('#svcAdd').onclick=()=>{svc.push({id:'',title:'',desc:'',tag:'',price:null,plus:false,note:'',onSite:true,inQuote:true});renderSvc();$$('#svcList [data-f=title]').pop().focus()};
+$('#svcSave').onclick=async()=>{
+  if(DEMO)return msg('#svcMsg','Preview mode: nothing was saved.',false);
+  try{svc=clone(await sitePut('services',svc));renderSvc();msg('#svcMsg','Saved. Live on the website now.')}catch(e){msg('#svcMsg',e.message,false)}
+};
+$('#svcReset').onclick=async()=>{if(DEMO||!confirm('Put the original services back? Your edits to services will be lost.'))return;try{await siteDel('services');svc=clone(siteDefaults.services);renderSvc();msg('#svcMsg','Reset to the original services.')}catch(e){msg('#svcMsg',e.message,false)}};
+
+/* ----- Courses ----- */
+let crs=[],crsInit=false,crsEdit=null;
+const ART_LABELS={web:'Website',biz:'Business chart',deploy:'Rocket',chip:'Chip',chat:'Chat',ai:'AI network',cloud:'Cloud'};
+const cMins=c=>(c.sections||[]).reduce((a,s)=>a+s[1].reduce((b,l)=>b+(+l[1]||0),0),0);
+const cLecs=c=>(c.sections||[]).reduce((a,s)=>a+s[1].length,0);
+async function initCourses(){
+  if(crsInit)return;crsInit=true;await siteLoad();
+  if(DEMO)$('#courseDemo').hidden=false;
+  crs=clone(siteData.courses||siteDefaults.courses||[]);renderCourses();
+}
+function showCourseList(){crsEdit=null;$('#courseEditPanel').classList.add('hidden');$('#courseListPanel').classList.remove('hidden');renderCourses();window.scrollTo({top:0})}
+function renderCourses(){
+  $('#courseList').innerHTML=crs.map((c,i)=>`<div class="crow" data-i="${i}"><div class="info"><strong>${esc(c.title||'Untitled course')}</strong><span class="muted">${esc(c.cat)} · ${esc(c.level)} · ${cLecs(c)} lectures · ${Math.floor(cMins(c)/60)}h ${cMins(c)%60}m</span></div>
+    <button type="button" class="pill sm ghost" data-act="edit">Edit</button><div class="ecard" style="background:none;margin:0;padding:0"><div class="tools"><button type="button" data-act="up" ${i?'':'disabled'} aria-label="Move up">↑</button><button type="button" data-act="down" ${i<crs.length-1?'':'disabled'} aria-label="Move down">↓</button><button type="button" class="del" data-act="del">Delete</button></div></div></div>`).join('')||'<div class="empty">No courses yet.</div>';
+}
+$('#courseList').addEventListener('click',e=>{
+  const a=e.target.dataset.act,r=e.target.closest('[data-i]');if(!a||!r)return;const i=+r.dataset.i;
+  if(a==='edit')return openCourse(i);
+  if(a==='del'){if(!confirm('Delete this course?'))return;crs.splice(i,1)}else move(crs,i,a==='up'?-1:1);
+  renderCourses();
+});
+$('#courseAdd').onclick=()=>{crs.push({id:'',cat:'General',tone:'',art:'biz',level:'Beginner',title:'',sub:'',learn:[],reqs:[],desc:[],who:[],sections:[]});openCourse(crs.length-1)};
+function openCourse(i){
+  crsEdit=i;$('#courseListPanel').classList.add('hidden');const p=$('#courseEditPanel');p.classList.remove('hidden');
+  const c=crs[i],cats=[...new Set(crs.map(x=>x.cat).filter(Boolean))];
+  p.innerHTML=`<h2>${c.title?'Edit course':'New course'}</h2><p class="tip">Remember to press <b>Save courses</b> on the course list when you are finished.</p>
+  <div class="grid"><div class="field wide"><label>Course title</label><input data-c="title" maxlength="140" value="${esc(c.title)}"></div>
+  <div class="field"><label>Category</label><input data-c="cat" list="catList" maxlength="40" value="${esc(c.cat)}"><datalist id="catList">${cats.map(x=>`<option value="${esc(x)}">`).join('')}</datalist></div>
+  <div class="field"><label>Level</label><select data-c="level">${['Beginner','Intermediate','Advanced','All levels'].map(x=>`<option${x===c.level?' selected':''}>${x}</option>`).join('')}</select></div>
+  <div class="field"><label>Picture</label><select data-c="art">${Object.keys(ART_LABELS).map(k=>`<option value="${k}"${k===c.art?' selected':''}>${ART_LABELS[k]}</option>`).join('')}</select></div>
+  <div class="field"><label>Card colour</label><select data-c="tone">${[['','Style 1 (white)'],['b','Style 2'],['c','Style 3']].map(([k,l])=>`<option value="${k}"${k===c.tone?' selected':''}>${l}</option>`).join('')}</select></div>
+  <div class="field wide"><label>Short summary (shown on the course card)</label><textarea data-c="sub" maxlength="500" style="min-height:70px">${esc(c.sub)}</textarea></div>
+  <div class="field wide"><label>What students will learn <small class="muted">(one per line)</small></label><textarea data-c="learn" style="min-height:120px">${esc((c.learn||[]).join('\n'))}</textarea></div>
+  <div class="field"><label>Requirements <small class="muted">(one per line)</small></label><textarea data-c="reqs">${esc((c.reqs||[]).join('\n'))}</textarea></div>
+  <div class="field"><label>Who this course is for <small class="muted">(one per line)</small></label><textarea data-c="who">${esc((c.who||[]).join('\n'))}</textarea></div>
+  <div class="field wide"><label>Description <small class="muted">(leave a blank line between paragraphs)</small></label><textarea data-c="desc" style="min-height:140px">${esc((c.desc||[]).join('\n\n'))}</textarea></div></div>
+  <div class="group"><h3>Lesson plan</h3><small>Sections and lectures. Minutes add up to the total course time shown on the site.</small><div id="cSecList"></div><div class="addbar"><button type="button" class="pill sm ghost" id="cSecAdd">+ Add section</button></div></div>
+  <div class="savebar"><button type="button" class="pill sm" id="courseDone">Done</button></div>`;
+  renderSections();window.scrollTo({top:0});
+}
+function renderSections(){
+  const c=crs[crsEdit];
+  $('#cSecList').innerHTML=c.sections.map((s,si)=>`<div class="sec-card" data-si="${si}"><div class="sec-top"><strong>Section ${si+1}</strong><div class="sec-tools"><button type="button" data-a="sup" ${si?'':'disabled'}>↑</button><button type="button" data-a="sdown" ${si<c.sections.length-1?'':'disabled'}>↓</button><button type="button" class="del" data-a="sdel">Delete</button></div></div>
+    <div class="field"><label>Section title</label><input data-s="title" maxlength="140" value="${esc(s[0])}"></div>
+    ${s[1].map((l,li)=>`<div class="lec" data-li="${li}"><input data-l="title" maxlength="180" placeholder="Lecture title" value="${esc(l[0])}"><input data-l="mins" type="number" min="1" max="600" placeholder="Min" value="${l[1]}"><div class="sec-tools"><button type="button" data-a="lup" ${li?'':'disabled'}>↑</button><button type="button" data-a="ldown" ${li<s[1].length-1?'':'disabled'}>↓</button><button type="button" class="del" data-a="ldel">×</button></div></div>`).join('')}
+    <div class="addbar"><button type="button" class="pre" data-a="ladd">+ Add lecture</button></div></div>`).join('')||'<div class="empty">No sections yet.</div>';
+}
+const ed=$('#courseEditPanel');
+ed.addEventListener('input',e=>{
+  const c=crs[crsEdit],t=e.target;if(!c)return;
+  if(t.dataset.c){const f=t.dataset.c,v=t.value;c[f]=f==='learn'||f==='reqs'||f==='who'?v.split('\n').map(x=>x.trim()).filter(Boolean):f==='desc'?v.split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean):v}
+  else if(t.dataset.s){c.sections[+t.closest('[data-si]').dataset.si][0]=t.value}
+  else if(t.dataset.l){const s=c.sections[+t.closest('[data-si]').dataset.si],l=s[1][+t.closest('[data-li]').dataset.li];if(t.dataset.l==='title')l[0]=t.value;else l[1]=Number(t.value)||0}
+});
+ed.addEventListener('click',e=>{
+  const a=e.target.dataset.a,c=crs[crsEdit];
+  if(e.target.id==='courseDone')return showCourseList();
+  if(e.target.id==='cSecAdd'){c.sections.push(['',[['',10]]]);renderSections();return}
+  if(!a)return;const sc=e.target.closest('[data-si]'),si=sc?+sc.dataset.si:0,lr=e.target.closest('[data-li]'),li=lr?+lr.dataset.li:0;
+  if(a==='sup')move(c.sections,si,-1);else if(a==='sdown')move(c.sections,si,1);else if(a==='sdel'){if(!confirm('Delete this section and its lectures?'))return;c.sections.splice(si,1)}
+  else if(a==='ladd')c.sections[si][1].push(['',10]);else if(a==='lup')move(c.sections[si][1],li,-1);else if(a==='ldown')move(c.sections[si][1],li,1);else if(a==='ldel')c.sections[si][1].splice(li,1);
+  renderSections();
+});
+$('#courseSave').onclick=async()=>{
+  if(DEMO)return msg('#courseMsg','Preview mode: nothing was saved.',false);
+  try{crs=clone(await sitePut('courses',crs));renderCourses();msg('#courseMsg','Saved. Live on the E-learning page now.')}catch(e){msg('#courseMsg',e.message,false)}
+};
+$('#courseReset').onclick=async()=>{if(DEMO||!confirm('Put the original courses back? Your edits to courses will be lost.'))return;try{await siteDel('courses');crs=clone(siteDefaults.courses);renderCourses();msg('#courseMsg','Reset to the original courses.')}catch(e){msg('#courseMsg',e.message,false)}};
+
+/* ==========================================================================
+   BUSINESS METRICS
+   Receipts uploaded by hand (see worker/index.js, /api/admin/receipts) are the single source of
+   truth for revenue. Everything on this screen is calculated from them in the browser:
+     1. helpers                 dates, money and text formatting
+     2. period + analysis       which receipts count, and the numbers worked out from them
+     3. drawing                 turns those numbers into HTML
+     4. loading + receipt form  talks to the API (or fakes it in the offline preview)
+     5. Excel export            builds a real .xlsx file without any library
+     6. wiring                  connects buttons and inputs to the functions above
+   ========================================================================== */
+
+const PAY_METHODS = ['M-Pesa', 'Bank transfer', 'Cash', 'Card', 'Cheque', 'Other'];
+
+/* Screen state */
+let allReceipts = []; // every receipt from the server, newest data first; the period filter is applied later
+let receiptsReady = false; // true once receipts have been loaded at least once
+let rcEditing = null; // id of the receipt being edited in the form, or null when adding a new one
+let rcShown = 50; // how many rows of the receipts list are showing ("Show more" adds 50)
+let demoFiles = {}; // offline preview only: receipt id -> { url } of a file chosen in this browser tab
+
+/* ----- helpers -----
+   Dates are always plain 'YYYY-MM-DD' text, so they sort and compare correctly as strings and
+   never shift by a time zone. Money is in whole shillings and cents (KES). */
+/** Date object to 'YYYY-MM-DD' in local time. */
+const ymd = d =>
+  d.getFullYear() +
+  '-' +
+  String(d.getMonth() + 1).padStart(2, '0') +
+  '-' +
+  String(d.getDate()).padStart(2, '0');
+/** Today as 'YYYY-MM-DD'. */
+const todayStr = () => ymd(new Date());
+/** 'YYYY-MM-DD' plus or minus a number of days. */
+const addDays = (s, n) => {
+  const [y, m, d] = s.split('-').map(Number);
+  return ymd(new Date(y, m - 1, d + n));
+};
+/** Whole days from date a to date b (b minus a). */
+const daysBetween = (a, b) => {
+  const p = a.split('-').map(Number),
+    q = b.split('-').map(Number);
+  return Math.round((Date.UTC(q[0], q[1] - 1, q[2]) - Date.UTC(p[0], p[1] - 1, p[2])) / 864e5);
+};
+/** '2026-12-10' to '10 Dec 2026'. */
+const fmtDate = s => {
+  if (!s) return '';
+  const [y, m, d] = s.split('-').map(Number);
+  return new Date(y, m - 1, d).toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric'
+  });
+};
+/** '2026-12' to 'Dec 2026'. */
+const monthLabel = ym =>
+  new Date(+ym.slice(0, 4), +ym.slice(5, 7) - 1, 1).toLocaleDateString('en-GB', {
+    month: 'short',
+    year: 'numeric'
+  });
+/** 12500.5 to 'KES 12,500.5'. */
+const kes = n =>
+  'KES ' + Number(n || 0).toLocaleString('en-KE', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+/** Whole number with thousands separators. */
+const intFmt = n => Number(n || 0).toLocaleString('en-KE', { maximumFractionDigits: 0 });
+/** Short form for chart labels: 1500 to '1.5k', 2500000 to '2.5M'. */
+const shortKes = n =>
+  n >= 1e6
+    ? (n / 1e6).toFixed(n >= 1e7 ? 0 : 1) + 'M'
+    : n >= 1e3
+      ? (n / 1e3).toFixed(n >= 1e4 ? 0 : 1) + 'k'
+      : String(Math.round(n));
+/** Rounds to 2 decimals so sums of cents never show floating point noise. */
+const money2 = n => Math.round(n * 100) / 100;
+/** a divided by b as a fraction, or 0 when b is 0. */
+const pct = (a, b) => (b ? a / b : 0);
+/** Name in lower case with single spaces, so 'Jane  Doe' and 'jane doe' match. */
+const normName = s =>
+  String(s || '')
+    .toLowerCase()
+    .replace(/\s+/g, ' ')
+    .trim();
+
+/* ----- period handling ----- */
+
+/**
+ * Reads the Period dropdown (and the custom From/To dates) and returns:
+ *   from, to   first and last day included, as 'YYYY-MM-DD' ('' means no limit)
+ *   label      words for the period, e.g. 'Last 30 days'
+ *   prev       the period just before it, for "vs previous period" (null for All time)
+ *   key        the dropdown value
+ */
+function metricRange() {
+  const v = $('#mRange').value,
+    t = todayStr(),
+    y = +t.slice(0, 4),
+    m = +t.slice(5, 7);
+  let from = '',
+    to = '',
+    label = 'All time';
+  if (v === 'month') {
+    from = t.slice(0, 8) + '01';
+    to = t;
+    label = 'This month';
+  } else if (v === 'lastmonth') {
+    from = ymd(new Date(y, m - 2, 1));
+    to = ymd(new Date(y, m - 1, 0));
+    label = 'Last month';
+  } else if (v === '30') {
+    from = addDays(t, -29);
+    to = t;
+    label = 'Last 30 days';
+  } else if (v === '90') {
+    from = addDays(t, -89);
+    to = t;
+    label = 'Last 90 days';
+  } else if (v === 'year') {
+    from = y + '-01-01';
+    to = t;
+    label = 'This year';
+  } else if (v === 'lastyear') {
+    from = y - 1 + '-01-01';
+    to = y - 1 + '-12-31';
+    label = 'Last year';
+  } else if (v === 'custom') {
+    from = $('#mFrom').value || '';
+    to = $('#mTo').value || '';
+    label = (from ? fmtDate(from) : 'The start') + ' to ' + (to ? fmtDate(to) : 'today');
+  }
+  // The comparison period has the same length and ends the day before this one starts.
+  let prev = null;
+  if (from) {
+    const end = to || t,
+      len = daysBetween(from, end) + 1;
+    if (len > 0) {
+      // Months are compared day for day (1st to today against 1st to the same day last month).
+      if (v === 'month' || v === 'lastmonth') {
+        const f = new Date(+from.slice(0, 4), +from.slice(5, 7) - 2, 1),
+          pf = ymd(f),
+          pl = ymd(new Date(f.getFullYear(), f.getMonth() + 1, 0)),
+          pe = addDays(pf, len - 1);
+        prev = { from: pf, to: pe < pl ? pe : pl };
+      } else prev = { from: addDays(from, -len), to: addDays(from, -1) };
+    }
+  }
+  return { from, to, label, prev, key: v };
+}
+/** The period as words for a sentence: 'last 30 days', or the dates themselves for a custom range. */
+const periodWords = r => (r.key === 'custom' ? r.label : r.label.toLowerCase());
+/** True when date d ('YYYY-MM-DD') falls inside the range r; an empty limit means no limit. */
+const inRange = (d, r) => (!r.from || d >= r.from) && (!r.to || d <= r.to);
+
+/* ----- the numbers ----- */
+
+/**
+ * Returns a function that gives every receipt a customer key, so one customer is counted once
+ * however many receipts they have. The key is the email when there is one, else the linked quote
+ * request, else the name. A receipt with only a name joins an existing customer of the same name.
+ */
+function custKeyFn() {
+  const byName = {};
+  allReceipts.forEach(r => {
+    const n = normName(r.customerName);
+    if (!n) return;
+    const k = r.customerEmail ? 'e:' + r.customerEmail.toLowerCase() : r.leadId ? 'l:' + r.leadId : '';
+    if (k && !byName[n]) byName[n] = k;
+  });
+  return r => {
+    if (r.customerEmail) return 'e:' + r.customerEmail.toLowerCase();
+    if (r.leadId) return 'l:' + r.leadId;
+    const n = normName(r.customerName);
+    return byName[n] || 'n:' + n;
+  };
+}
+/** Groups receipts by keyFn(receipt) and totals each group. Returns [{ name, count, rev }], biggest first. */
+function sumBy(list, keyFn) {
+  const o = {};
+  list.forEach(r => {
+    const k = keyFn(r);
+    const e = o[k] || (o[k] = { name: k, count: 0, rev: 0 });
+    e.count++;
+    e.rev += r.amount;
+  });
+  return Object.values(o)
+    .map(e => ({ ...e, rev: money2(e.rev) }))
+    .sort((a, b) => b.rev - a.rev);
+}
+/** Headline figures for a list of receipts: total, count, average and number of distinct customers. */
+function statsFor(list, keyOf) {
+  const total = money2(list.reduce((a, r) => a + r.amount, 0));
+  return {
+    total,
+    count: list.length,
+    avg: list.length ? money2(total / list.length) : 0,
+    paying: new Set(list.map(keyOf)).size
+  };
+}
+/**
+ * Works out everything the screen shows for the chosen period. Returns:
+ *   range, list    the period and the receipts inside it
+ *   stats          headline figures for the period; prevStats is the same for the previous period
+ *   customers      one entry per paying customer (see the fields built below)
+ *   months         revenue per month, including empty months, for the chart
+ *   services, methods   revenue grouped by service and by payment method
+ *   newCust, repeatCust counts for the KPI cards
+ *   keyOf          the customer-key function, reused by other code
+ */
+function analyse() {
+  const range = metricRange(),
+    keyOf = custKeyFn();
+  const list = allReceipts.filter(r => inRange(r.date, range));
+  // Each customer's history over ALL receipts (not just this period), to tell new from repeat customers.
+  const all = {};
+  allReceipts.forEach(r => {
+    const k = keyOf(r);
+    const e = all[k] || (all[k] = { count: 0, first: r.date });
+    e.count++;
+    if (r.date < e.first) e.first = r.date;
+  });
+  // The same customers, but only with what they paid inside the chosen period.
+  const cust = {};
+  list.forEach(r => {
+    const k = keyOf(r),
+      c =
+        cust[k] ||
+        (cust[k] = {
+          key: k,
+          name: '',
+          email: '',
+          phone: '',
+          count: 0,
+          total: 0,
+          first: r.date,
+          last: r.date,
+          svc: {},
+          lastSeen: ''
+        });
+    c.count++;
+    c.total += r.amount;
+    if (r.date < c.first) c.first = r.date;
+    if (r.date > c.last) c.last = r.date;
+    if (r.date >= c.lastSeen) {
+      c.lastSeen = r.date;
+      if (r.customerName) c.name = r.customerName;
+      if (r.customerEmail) c.email = r.customerEmail;
+      if (r.customerPhone) c.phone = r.customerPhone;
+    }
+    if (!c.name && r.customerName) c.name = r.customerName;
+    if (!c.email && r.customerEmail) c.email = r.customerEmail;
+    if (!c.phone && r.customerPhone) c.phone = r.customerPhone;
+    const s = r.service || 'Not specified';
+    c.svc[s] = (c.svc[s] || 0) + r.amount;
+  });
+  const customers = Object.values(cust).map(c => {
+    const a = all[c.key] || { count: c.count, first: c.first };
+    const svc = Object.entries(c.svc).sort((x, y) => y[1] - x[1])[0];
+    return {
+      ...c,
+      name: c.name || c.email || 'Unnamed customer',
+      total: money2(c.total),
+      avg: money2(c.total / c.count),
+      allCount: a.count,
+      allFirst: a.first,
+      repeat: a.count >= 2,
+      isNew: inRange(a.first, range),
+      mainService: svc ? svc[0] : ''
+    };
+  });
+  const stats = statsFor(list, keyOf);
+  let prevStats = null;
+  if (range.prev) {
+    const pl = allReceipts.filter(r => inRange(r.date, range.prev));
+    prevStats = pl.length ? statsFor(pl, keyOf) : null;
+  }
+  // months, including empty ones inside the period so the chart shows real gaps
+  const months = [];
+  if (list.length || range.from) {
+    const dates = list.map(r => r.date).sort(),
+      first = range.from || dates[0],
+      last = range.to || (dates.length ? dates[dates.length - 1] : todayStr());
+    let y = +first.slice(0, 4),
+      m = +first.slice(5, 7);
+    const ey = +last.slice(0, 4),
+      em = +last.slice(5, 7);
+    while ((y < ey || (y === ey && m <= em)) && months.length < 120) {
+      months.push({ ym: y + '-' + String(m).padStart(2, '0'), rev: 0, count: 0, cust: new Set() });
+      m++;
+      if (m > 12) {
+        m = 1;
+        y++;
+      }
+    }
+    const idx = Object.fromEntries(months.map((x, i) => [x.ym, i]));
+    list.forEach(r => {
+      const x = months[idx[r.date.slice(0, 7)]];
+      if (x) {
+        x.rev += r.amount;
+        x.count++;
+        x.cust.add(keyOf(r));
+      }
+    });
+    months.forEach(x => {
+      x.rev = money2(x.rev);
+      x.customers = x.cust.size;
+      delete x.cust;
+    });
+  }
+  return {
+    range,
+    list,
+    stats,
+    prevStats,
+    customers,
+    months,
+    services: sumBy(list, r => r.service || 'Not specified'),
+    methods: sumBy(list, r => r.method || 'Not specified'),
+    newCust: customers.filter(c => c.isNew).length,
+    repeatCust: customers.filter(c => c.repeat).length,
+    keyOf
+  };
+}
+
+/* ==========================================================================
+   Drawing: every function below turns the analysed numbers into HTML.
+   All text that comes from receipts or leads goes through esc() first.
+   ========================================================================== */
+
+/** Wording for how a figure moved against the previous period, e.g. "+12% vs previous period". */
+const delta = (cur, prev, label) => {
+  if (prev == null) return 'No earlier period to compare';
+  if (!prev) return cur ? 'Up from nothing in the ' + label : 'Same as the ' + label;
+  const d = ((cur - prev) / prev) * 100;
+  return (d >= 0 ? '+' : '') + d.toFixed(0) + '% vs ' + label;
+};
+
+/** The six coloured summary cards at the top of the screen. */
+function drawKpis(a) {
+  const s = a.stats;
+  const p = a.prevStats;
+  const monthly = a.range.key === 'month' || a.range.key === 'lastmonth';
+  const label = monthly ? 'previous month' : 'previous period';
+  const hasCompare = !!a.range.prev;
+  // With "All time" there is nothing to compare against, so say where the figure comes from instead.
+  const compare = (current, previous) => (hasCompare ? delta(current, previous, label) : 'Across all receipts');
+  const best = a.months.length ? [...a.months].sort((x, y) => y.rev - x.rev)[0] : null;
+  const repeatShare = s.paying ? ' (' + Math.round(pct(a.repeatCust, s.paying) * 100) + '%)' : '';
+
+  // [css colour class, title, big value, small line underneath]
+  const cards = [
+    ['k1', 'Revenue', kes(s.total), compare(s.total, p && p.total)],
+    ['k2', 'Receipts', intFmt(s.count), compare(s.count, p && p.count)],
+    ['k3', 'Average receipt', kes(s.avg), compare(s.avg, p && p.avg)],
+    ['k4', 'Paying customers', intFmt(s.paying), compare(s.paying, p && p.paying)],
+    ['k5', 'New customers', intFmt(a.newCust), 'First ever payment in this period'],
+    [
+      'k6',
+      'Repeat customers',
+      intFmt(a.repeatCust) + repeatShare,
+      best && best.rev ? 'Best month: ' + monthLabel(best.ym) : 'Two or more receipts'
+    ]
+  ];
+  $('#mKpis').innerHTML = cards
+    .map(
+      ([colour, title, value, note]) => `
+        <div class="kpi ${colour}">
+          <small>${esc(title)}</small>
+          <strong>${esc(value)}</strong>
+          <span class="delta">${esc(note)}</span>
+        </div>`
+    )
+    .join('');
+}
+
+/** Column chart of revenue per month. Bar heights are relative to the best month. */
+function drawMonthly(a) {
+  const months = a.months;
+  if (!months.length || !a.stats.count) {
+    $('#mMonthly').innerHTML =
+      '<div class="empty">No receipts in this period yet. Upload one below and the chart fills in.</div>';
+    return;
+  }
+  const max = Math.max(...months.map(m => m.rev), 1);
+  const columns = months.map(m => {
+    const tip = `${monthLabel(m.ym)}: ${kes(m.rev)} from ${m.count} receipt(s)`;
+    // Months with revenue get at least a 3% bar so they stay visible next to a much bigger month.
+    const height = m.rev ? Math.max((m.rev / max) * 100, 3) : 0;
+    return `
+      <div class="mcol" title="${esc(tip)}">
+        <span class="mv">${m.rev ? esc(shortKes(m.rev)) : ''}</span>
+        <div class="mtrack"><div class="mbar" style="height:${height}%"></div></div>
+        <span class="ml2">${esc(monthLabel(m.ym))}</span>
+      </div>`;
+  });
+  $('#mMonthly').innerHTML = '<div class="mbars">' + columns.join('') + '</div>';
+}
+
+/** Horizontal bars for "by service" and "by payment method". Shows the top 8 rows. */
+function drawBars(selector, rows, total) {
+  if (!rows.length) {
+    $(selector).innerHTML = '<div class="empty">Nothing to show yet.</div>';
+    return;
+  }
+  const max = Math.max(...rows.map(r => r.rev), 1);
+  const bars = rows.slice(0, 8).map(r => {
+    const width = Math.max((r.rev / max) * 100, 2);
+    const share = Math.round(pct(r.rev, total) * 100);
+    return `
+      <div class="hrow">
+        <span class="hl" title="${esc(r.name)}">${esc(r.name)}</span>
+        <div class="htrack"><span style="width:${width}%"></span></div>
+        <span class="hv">${esc(kes(r.rev))} <small>${share}%</small></span>
+      </div>`;
+  });
+  const more = rows.length > 8 ? `<div class="muted">and ${rows.length - 8} more in the Excel export</div>` : '';
+  $(selector).innerHTML = bars.join('') + more;
+}
+
+/** Orders the customer list by whatever is chosen in the "Rank customers by" dropdown. */
+function sortCustomers(list) {
+  const rankings = {
+    total: (x, y) => y.total - x.total,
+    count: (x, y) => y.count - x.count || y.total - x.total,
+    avg: (x, y) => y.avg - x.avg,
+    last: (x, y) => y.last.localeCompare(x.last),
+    name: (x, y) => x.name.localeCompare(y.name)
+  };
+  return [...list].sort(rankings[$('#mSort').value] || rankings.total);
+}
+
+/** The text typed in the "Find a customer or receipt" box, lower-cased for matching. */
+const mQuery = () => ($('#mSearch').value || '').trim().toLowerCase();
+
+/** One <tr> of the customer analysis table. */
+function customerRow(c, position, periodTotal) {
+  const contact = [c.email, c.phone].filter(Boolean).join(' · ') || 'No contact details';
+  return `
+    <tr>
+      <td>${position}</td>
+      <td>
+        <button type="button" class="cname" data-cust="${esc(c.name)}">${esc(c.name)}</button>
+        <span class="subt">${esc(contact)}</span>
+      </td>
+      <td class="r">${c.count}</td>
+      <td class="r"><b>${esc(kes(c.total))}</b></td>
+      <td class="r">${esc(kes(c.avg))}</td>
+      <td class="r">${Math.round(pct(c.total, periodTotal) * 100)}%</td>
+      <td>${esc(fmtDate(c.first))}</td>
+      <td>${esc(fmtDate(c.last))}</td>
+      <td>${esc(c.mainService || '')}</td>
+      <td><span class="chip ${c.repeat ? 'rep' : ''}">${c.repeat ? 'Repeat' : 'One-time'}</span></td>
+    </tr>`;
+}
+
+/** Customer analysis table: one row per customer, plus a totals row for what is currently shown. */
+function drawCustomers(a) {
+  const query = mQuery();
+  let rows = sortCustomers(a.customers);
+  if (query) {
+    rows = rows.filter(c => [c.name, c.email, c.phone, c.mainService].join(' ').toLowerCase().includes(query));
+  }
+  if (!a.customers.length) {
+    $('#mCustomers').innerHTML = '<div class="empty">No customers with receipts in this period yet.</div>';
+    return;
+  }
+  if (!rows.length) {
+    $('#mCustomers').innerHTML = '<div class="empty">No customer matches your search.</div>';
+    return;
+  }
+  const shownReceipts = rows.reduce((sum, c) => sum + c.count, 0);
+  const shownTotal = money2(rows.reduce((sum, c) => sum + c.total, 0));
+  $('#mCustomers').innerHTML = `
+    <table class="mt">
+      <thead>
+        <tr>
+          <th>#</th><th>Customer</th><th class="r">Receipts</th><th class="r">Total paid</th>
+          <th class="r">Average</th><th class="r">Share</th><th>First paid</th><th>Last paid</th>
+          <th>Main service</th><th>Type</th>
+        </tr>
+      </thead>
+      <tbody>${rows.map((c, i) => customerRow(c, i + 1, a.stats.total)).join('')}</tbody>
+      <tfoot>
+        <tr>
+          <td></td>
+          <td>${rows.length} customer${rows.length === 1 ? '' : 's'}${query ? ' shown' : ''}</td>
+          <td class="r">${shownReceipts}</td>
+          <td class="r">${esc(kes(shownTotal))}</td>
+          <td colspan="6"></td>
+        </tr>
+      </tfoot>
+    </table>`;
+}
+
+/**
+ * Lists orders marked Delivered that have no receipt, so their revenue is not forgotten.
+ * An order counts as covered when a receipt is linked to it or carries the same email address.
+ */
+function drawMissing(a) {
+  const receiptEmails = new Set(allReceipts.map(r => (r.customerEmail || '').toLowerCase()).filter(Boolean));
+  const receiptLeadIds = new Set(allReceipts.map(r => r.leadId).filter(Boolean));
+  const missing = allLeads.filter(
+    lead =>
+      lead.order_status === 'delivered' &&
+      !receiptLeadIds.has(lead.id) &&
+      !(lead.email && receiptEmails.has(lead.email.toLowerCase()))
+  );
+  $('#mMissingWrap').classList.toggle('hidden', !missing.length);
+
+  const items = missing.slice(0, 10).map(lead => {
+    const delivered = lead.order_delivered_at ? fmtDate(String(lead.order_delivered_at).slice(0, 10)) : '';
+    return `
+      <div class="missing">
+        <span>
+          <b>${esc(leadName(lead))}</b>
+          <span class="subt">${esc(lead.service || 'No service')} · Delivered ${esc(delivered)}</span>
+        </span>
+        <button type="button" class="pill sm ghost" data-rcprefill="${esc(lead.id)}">Add receipt</button>
+      </div>`;
+  });
+  const more = missing.length > 10 ? `<div class="muted">and ${missing.length - 10} more</div>` : '';
+  $('#mMissing').innerHTML = items.join('') + more;
+}
+
+/**
+ * "View" link for a receipt's photo or PDF. Real files are only served by the admin-only API route;
+ * in the offline preview (DEMO) the file lives in the browser, so its temporary blob address is used.
+ */
+function fileLink(r) {
+  if (!r.hasFile) return '<span class="muted">None</span>';
+  const demoUrl = demoFiles[r.id] ? demoFiles[r.id].url : '#';
+  const href = DEMO ? demoUrl : '/api/admin/receipts/' + encodeURIComponent(r.id) + '/file';
+  return `<a class="link" href="${esc(href)}" target="_blank" rel="noopener">View</a>`;
+}
+
+/** One <tr> of the receipts list. */
+function receiptRow(r) {
+  const contact = [r.customerEmail, r.customerPhone].filter(Boolean).join(' · ');
+  return `
+    <tr>
+      <td>${esc(fmtDate(r.date))}</td>
+      <td>${esc(r.receiptNo || '')}${r.ref ? `<span class="subt">${esc(r.ref)}</span>` : ''}</td>
+      <td>
+        <b style="color:var(--dark);font-weight:600">${esc(r.customerName || r.customerEmail)}</b>
+        <span class="subt">${esc(contact)}</span>
+      </td>
+      <td>${esc(r.service || '')}</td>
+      <td>${esc(r.method || '')}</td>
+      <td class="r"><b>${esc(kes(r.amount))}</b></td>
+      <td>${fileLink(r)}</td>
+      <td>
+        <div class="rowtools">
+          <button type="button" class="mini edit" data-rcedit="${esc(r.id)}">Edit</button>
+          <button type="button" class="mini del" data-rcdel="${esc(r.id)}">Delete</button>
+        </div>
+      </td>
+    </tr>`;
+}
+
+/** Receipts list for the chosen period, newest first, filtered by the search box, 50 at a time. */
+function drawReceipts(a) {
+  const query = mQuery();
+  let rows = a.list;
+  if (query) {
+    rows = rows.filter(r =>
+      [r.customerName, r.customerEmail, r.customerPhone, r.receiptNo, r.service, r.ref, r.method, r.notes]
+        .join(' ')
+        .toLowerCase()
+        .includes(query)
+    );
+  }
+  const sorted = [...rows].sort(
+    (x, y) => y.date.localeCompare(x.date) || String(y.createdAt).localeCompare(String(x.createdAt))
+  );
+
+  // The sentence above the table, e.g. "7 receipts for last 30 days. Total KES 326,000."
+  const matching = query ? ' matching your search' : '';
+  const where = periodWords(a.range);
+  const total = money2(sorted.reduce((sum, r) => sum + r.amount, 0));
+  $('#rcCount').textContent = sorted.length
+    ? `${sorted.length} receipt${sorted.length === 1 ? '' : 's'} for ${where}${matching}. Total ${kes(total)}.`
+    : `No receipts for ${where}${matching}.`;
+
+  if (!sorted.length) {
+    const hint = allReceipts.length
+      ? 'Try a different period or search.'
+      : 'No receipts yet. Use the form above to add your first one.';
+    $('#rcTable').innerHTML = `<div class="empty">${hint}</div>`;
+    $('#rcMore').classList.add('hidden');
+    return;
+  }
+
+  $('#rcTable').innerHTML = `
+    <table class="mt">
+      <thead>
+        <tr>
+          <th>Date</th><th>Receipt no.</th><th>Customer</th><th>Service</th><th>Method</th>
+          <th class="r">Amount</th><th>File</th><th></th>
+        </tr>
+      </thead>
+      <tbody>${sorted.slice(0, rcShown).map(receiptRow).join('')}</tbody>
+    </table>`;
+  $('#rcMore').classList.toggle('hidden', sorted.length <= rcShown);
+  $('#rcMore').textContent = 'Show more (' + (sorted.length - rcShown) + ' left)';
+}
+
+/** Suggestions for the "Service paid for" box: every service seen on a lead or a receipt. */
+function fillServiceList() {
+  const names = new Set([...allLeads.map(x => x.service), ...allReceipts.map(r => r.service)].filter(Boolean));
+  $('#rcServices').innerHTML = [...names]
+    .sort()
+    .map(n => `<option value="${esc(n)}">`)
+    .join('');
+}
+
+/**
+ * Fills the "Pick from your customers" dropdown with leads that are real customers
+ * (they have an order, or are completed, contacted or converted).
+ * `keep` is the lead id to leave selected; leave it out to keep whatever is selected now.
+ */
+function fillLeadSelect(keep) {
+  const current = keep !== undefined ? keep : $('#rcLead').value;
+  const people = allLeads.filter(
+    x => x.order_status || ['completed', 'contacted', 'converted'].includes(x.status)
+  );
+  const options = people.map(x => {
+    const service = x.service ? ' · ' + esc(x.service) : '';
+    return `<option value="${esc(x.id)}">${esc(leadName(x))}${service}</option>`;
+  });
+  $('#rcLead').innerHTML =
+    '<option value="">Someone else (type their details below)</option>' + options.join('');
+  $('#rcLead').value = current && people.some(x => x.id === current) ? current : '';
+}
+
+/** Redraws the whole Business metrics screen from the receipts currently in memory. */
+function renderMetrics() {
+  const a = analyse();
+  const custom = a.range.key === 'custom';
+  $('#mFromWrap').classList.toggle('hidden', !custom);
+  $('#mToWrap').classList.toggle('hidden', !custom);
+
+  // One status line under the toolbar: a mistake in the dates, or a nudge when nothing is recorded yet.
+  const note = $('#mNote');
+  if (custom && a.range.from && a.range.to && a.range.from > a.range.to) {
+    note.textContent = 'The From date is after the To date. Swap them to see results.';
+    note.classList.remove('hidden');
+  } else if (!allReceipts.length) {
+    note.textContent =
+      'No receipts uploaded yet. Add your first receipt in the form further down this page and these figures will appear.';
+    note.classList.remove('hidden');
+  } else {
+    note.classList.add('hidden');
+  }
+
+  drawKpis(a);
+  drawMonthly(a);
+  drawBars('#mServices', a.services, a.stats.total);
+  drawBars('#mMethods', a.methods, a.stats.total);
+  drawCustomers(a);
+  drawMissing(a);
+  drawReceipts(a);
+  fillServiceList();
+  // Do not reset the customer dropdown while a receipt is being edited.
+  if (!rcEditing) fillLeadSelect();
+}
+
+/* ==========================================================================
+   Loading receipts
+   ========================================================================== */
+
+/** Sample receipts for the offline preview (admin.html opened straight from a file), dated relative to today. */
+function demoReceipts() {
+  const t = todayStr(),
+    mk = (i, ago, name, email, svc, amt, meth, no, lead) => ({
+      id: 'demor' + i,
+      receiptNo: no,
+      date: addDays(t, -ago),
+      amount: amt,
+      currency: 'KES',
+      customerName: name,
+      customerEmail: email,
+      customerPhone: '',
+      leadId: lead || '',
+      service: svc,
+      method: meth,
+      ref: meth === 'M-Pesa' ? 'SK' + (1000 + i) + 'XQ' : '',
+      notes: '',
+      hasFile: i % 3 === 0,
+      fileName: i % 3 === 0 ? 'receipt-' + no + '.jpg' : '',
+      fileType: 'image/jpeg',
+      fileSize: 120000,
+      createdAt: addDays(t, -ago) + 'T09:00:00Z',
+      updatedAt: addDays(t, -ago) + 'T09:00:00Z'
+    });
+  return [
+    mk(
+      1,
+      3,
+      'Amina Otieno',
+      'amina@example.com',
+      'Website Design & Development',
+      45000,
+      'M-Pesa',
+      'R-1014',
+      'demo1'
+    ),
+    mk(
+      2,
+      9,
+      'Brian Mwangi',
+      'brian@example.com',
+      'E-commerce & Online Stores',
+      80000,
+      'Bank transfer',
+      'R-1013',
+      'demo2'
+    ),
+    mk(
+      3,
+      16,
+      'Cynthia Njeri',
+      'cynthia@example.com',
+      'Process Automation',
+      30000,
+      'M-Pesa',
+      'R-1012',
+      'demo3'
+    ),
+    mk(
+      4,
+      24,
+      'Amina Otieno',
+      'amina@example.com',
+      'Cloud, Hosting & Email',
+      6500,
+      'M-Pesa',
+      'R-1011',
+      'demo1'
+    ),
+    mk(
+      5,
+      41,
+      'Esther Wanjiru',
+      'esther@example.com',
+      'Custom Software & Web Apps',
+      120000,
+      'Bank transfer',
+      'R-1010',
+      'demo5'
+    ),
+    mk(
+      6,
+      58,
+      'Cynthia Njeri',
+      'cynthia@example.com',
+      'Cloud, Hosting & Email',
+      6500,
+      'M-Pesa',
+      'R-1009',
+      'demo3'
+    ),
+    mk(
+      7,
+      73,
+      'Gladys Achieng',
+      'gladys@example.com',
+      'Website Design & Development',
+      38000,
+      'Cash',
+      'R-1008'
+    ),
+    mk(8, 95, 'Brian Mwangi', 'brian@example.com', 'Cloud, Hosting & Email', 6500, 'Card', 'R-1007', 'demo2'),
+    mk(9, 120, 'Hassan Ali', '', 'Process Automation', 52000, 'M-Pesa', 'R-1006'),
+    mk(
+      10,
+      150,
+      'Esther Wanjiru',
+      'esther@example.com',
+      'Cloud, Hosting & Email',
+      6500,
+      'M-Pesa',
+      'R-1005',
+      'demo5'
+    ),
+    mk(11, 178, 'Gladys Achieng', 'gladys@example.com', 'Cloud, Hosting & Email', 6500, 'M-Pesa', 'R-1004')
+  ];
+}
+/**
+ * Fetches receipts from the API and redraws. In the offline preview it uses the sample receipts instead.
+ * A 401 or 403 means the sign-in expired. Any other failure usually means the database migration has not been run.
+ */
+async function loadReceipts() {
+  if (DEMO) {
+    if (!receiptsReady) allReceipts = demoReceipts();
+    receiptsReady = true;
+    renderMetrics();
+    return;
+  }
+  let r;
+  try {
+    r = await fetch('/api/admin/receipts', { headers: headers() });
+  } catch (e) {
+    sessionExpired();
+    return;
+  }
+  if (r.status === 401 || r.status === 403) {
+    sessionExpired();
+    return;
+  }
+  const d = await r.json().catch(() => null);
+  if (!r.ok || !Array.isArray(d)) {
+    $('#mNote').textContent =
+      (d && d.error) ||
+      'Could not load receipts. If you have just updated the site, run the database migration (npx wrangler d1 migrations apply apexsolutions-db --remote).';
+    $('#mNote').classList.remove('hidden');
+    return;
+  }
+  allReceipts = d;
+  receiptsReady = true;
+  renderMetrics();
+}
+/** Called each time the Business metrics tab is opened: prepares the form and refreshes the data. */
+function initMetrics() {
+  if (!$('#rcMethod').options.length)
+    $('#rcMethod').innerHTML = PAY_METHODS.map(m => `<option>${m}</option>`).join('');
+  if (!$('#rcDate').value) $('#rcDate').value = todayStr();
+  $('#rcDate').max = todayStr();
+  if (receiptsReady) renderMetrics();
+  loadReceipts();
+}
+
+
+/* ==========================================================================
+   The receipt form (add, edit, delete)
+   ========================================================================== */
+let rcPreviewUrl = ''; // temporary address of the image preview, released when the file changes
+/** Shows the chosen file (name, size and a thumbnail for images) in the drop area, or resets it when `file` is empty. */
+function setFileUi(file) {
+  const th = $('#rcThumb');
+  if (rcPreviewUrl) {
+    URL.revokeObjectURL(rcPreviewUrl);
+    rcPreviewUrl = '';
+  }
+  if (!file) {
+    th.textContent = 'FILE';
+    $('#rcDropTitle').textContent = 'Choose a photo or PDF, or drop it here';
+    $('#rcDropSub').textContent = 'JPG, PNG, WebP, GIF or PDF, up to 8 MB';
+    return;
+  }
+  $('#rcDropTitle').textContent = file.name;
+  $('#rcDropSub').textContent =
+    (file.size / 1024 / 1024 >= 1
+      ? (file.size / 1024 / 1024).toFixed(1) + ' MB'
+      : Math.max(1, Math.round(file.size / 1024)) + ' KB') + ' · click to choose a different file';
+  if (file.type.startsWith('image/')) {
+    rcPreviewUrl = URL.createObjectURL(file);
+    th.innerHTML = `<img src="${rcPreviewUrl}" alt="">`;
+  } else th.textContent = 'PDF';
+}
+/** Returns a plain-English problem with the file, or '' when it is fine. Mirrors the server's checks. */
+function checkFile(file) {
+  if (!file) return '';
+  if (!['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'application/pdf'].includes(file.type))
+    return 'Receipts can be uploaded as JPG, PNG, WebP, GIF or PDF files.';
+  if (file.size > 8 * 1024 * 1024) return 'That file is larger than 8 MB. Choose a smaller photo or PDF.';
+  return '';
+}
+/** Clears the form and leaves edit mode. With keepDefaults, the date and payment method stay for quick entry of the next receipt. */
+function resetReceiptForm(keepDefaults) {
+  const date = $('#rcDate').value,
+    method = $('#rcMethod').value;
+  $('#rcForm').reset();
+  rcEditing = null;
+  setFileUi(null);
+  $('#rcDate').value = keepDefaults && date ? date : todayStr();
+  if (keepDefaults && method) $('#rcMethod').value = method;
+  $('#rcTitle').textContent = 'Upload a receipt';
+  $('#rcSave').textContent = 'Save receipt';
+  $('#rcCancel').hidden = true;
+  $('#rcCurrent').classList.add('hidden');
+  $('#rcCurrent').innerHTML = '';
+  fillLeadSelect('');
+}
+/** Copies a chosen customer's name, email, phone and service from their quote request into the form. */
+function pickLead(id) {
+  const x = allLeads.find(l => l.id === id);
+  if (!x) return;
+  $('#rcName').value = leadName(x) === 'Unnamed prospect' ? '' : leadName(x);
+  $('#rcEmail').value = x.email || '';
+  $('#rcPhone').value = x.phone || '';
+  if (x.service && !$('#rcService').value) $('#rcService').value = x.service;
+}
+/** Loads a receipt into the form for changing. The file can be replaced or removed, but not edited. */
+function editReceipt(id) {
+  const r = allReceipts.find(x => x.id === id);
+  if (!r) return;
+  rcEditing = id;
+  fillLeadSelect(r.leadId || '');
+  $('#rcLead').value = r.leadId && [...$('#rcLead').options].some(o => o.value === r.leadId) ? r.leadId : '';
+  $('#rcName').value = r.customerName;
+  $('#rcEmail').value = r.customerEmail;
+  $('#rcPhone').value = r.customerPhone;
+  $('#rcService').value = r.service;
+  $('#rcDate').value = r.date;
+  $('#rcAmount').value = String(r.amount);
+  $('#rcMethod').value = PAY_METHODS.includes(r.method) ? r.method : 'Other';
+  $('#rcNo').value = r.receiptNo;
+  $('#rcRef').value = r.ref;
+  $('#rcNotes').value = r.notes;
+  $('#rcFile').value = '';
+  setFileUi(null);
+  const cur = $('#rcCurrent');
+  if (r.hasFile) {
+    cur.innerHTML = `Current file: ${esc(r.fileName || 'receipt')} ${fileLink(r)} <label class="chk" style="display:inline-flex;margin-left:12px"><input type="checkbox" id="rcRemove"> Remove it</label>`;
+    cur.classList.remove('hidden');
+  } else {
+    cur.classList.add('hidden');
+    cur.innerHTML = '';
+  }
+  $('#rcTitle').textContent = 'Edit receipt';
+  $('#rcSave').textContent = 'Save changes';
+  $('#rcCancel').hidden = false;
+  $('#rcPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+/**
+ * Checks the form, then saves the receipt (POST for a new one, PUT when editing).
+ * The browser checks first to give quick feedback; the server repeats every check, so it never trusts the browser.
+ */
+async function submitReceipt(e) {
+  e.preventDefault();
+  const name = $('#rcName').value.trim(),
+    email = $('#rcEmail').value.trim(),
+    date = $('#rcDate').value,
+    amountRaw = $('#rcAmount').value.replace(/[,\s]/g, ''),
+    file = $('#rcFile').files[0];
+  const fail = t => msg('#rcMsg', t, false);
+  if (!date) return fail('Choose the date on the receipt.');
+  if (date > todayStr()) return fail('The receipt date cannot be in the future.');
+  if (!/^\d+(\.\d{1,2})?$/.test(amountRaw) || !(Number(amountRaw) > 0))
+    return fail('Enter the amount as a positive number, for example 25000 or 25000.50.');
+  if (!name && !email) return fail("Enter the customer's name or email.");
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
+    return fail('The customer email does not look right.');
+  const fileErr = checkFile(file);
+  if (fileErr) return fail(fileErr);
+  const removeBox = $('#rcRemove'),
+    data = {
+      receiptNo: $('#rcNo').value.trim(),
+      date,
+      amount: amountRaw,
+      customerName: name,
+      customerEmail: email.toLowerCase(),
+      customerPhone: $('#rcPhone').value.trim(),
+      leadId: $('#rcLead').value,
+      service: $('#rcService').value.trim(),
+      method: $('#rcMethod').value,
+      ref: $('#rcRef').value.trim(),
+      notes: $('#rcNotes').value.trim()
+    };
+  const btn = $('#rcSave'),
+    label = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = 'Saving...';
+  try {
+    if (DEMO) {
+      // Offline preview: keep the receipt in memory only, nothing is sent anywhere.
+      const id = rcEditing || 'demor' + Date.now(),
+        old = allReceipts.find(x => x.id === id);
+      const dup =
+        data.receiptNo &&
+        allReceipts.find(x => x.id !== id && x.receiptNo.toLowerCase() === data.receiptNo.toLowerCase());
+      if (dup) throw new Error('Receipt number ' + data.receiptNo + ' is already recorded.');
+      let has = old ? old.hasFile : false,
+        fname = old ? old.fileName : '';
+      if (file) {
+        demoFiles[id] = { url: URL.createObjectURL(file) };
+        has = true;
+        fname = file.name;
+      } else if (removeBox && removeBox.checked) {
+        has = false;
+        fname = '';
+      }
+      const rec = {
+        id,
+        receiptNo: data.receiptNo,
+        date,
+        amount: Number(amountRaw),
+        currency: 'KES',
+        customerName: name,
+        customerEmail: data.customerEmail,
+        customerPhone: data.customerPhone,
+        leadId: data.leadId,
+        service: data.service,
+        method: data.method,
+        ref: data.ref,
+        notes: data.notes,
+        hasFile: has,
+        fileName: fname,
+        fileType: file ? file.type : old ? old.fileType : '',
+        fileSize: file ? file.size : old ? old.fileSize : 0,
+        createdAt: old ? old.createdAt : new Date().toISOString(),
+        updatedAt: new Date().toISOString()
+      };
+      if (old) Object.assign(old, rec);
+      else allReceipts.unshift(rec);
+    } else {
+      // Real site: send as multipart form data because a file may be attached.
+      const fd = new FormData();
+      Object.entries(data).forEach(([k, v]) => fd.append(k, v));
+      if (file) fd.append('file', file);
+      else if (removeBox && removeBox.checked) fd.append('removeFile', '1');
+      const r = await fetch(
+        rcEditing ? '/api/admin/receipts/' + encodeURIComponent(rcEditing) : '/api/admin/receipts',
+        { method: rcEditing ? 'PUT' : 'POST', headers: headers(), body: fd }
+      );
+      if (r.status === 401) {
+        sessionExpired();
+        throw new Error('Your sign-in expired. Reload the page and try again.');
+      }
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(d.error || 'The receipt could not be saved.');
+      const i = allReceipts.findIndex(x => x.id === d.id);
+      if (i >= 0) allReceipts[i] = d;
+      else allReceipts.unshift(d);
+    }
+    const wasEdit = !!rcEditing;
+    resetReceiptForm(true);
+    renderMetrics();
+    msg('#rcMsg', wasEdit ? 'Changes saved.' : 'Receipt saved. Add another, or check the figures above.');
+  } catch (err) {
+    fail(err.message);
+  } finally {
+    btn.disabled = false;
+    if (btn.textContent === 'Saving...') btn.textContent = rcEditing ? 'Save changes' : 'Save receipt';
+  }
+}
+/** Asks for confirmation, then deletes a receipt and its stored file. */
+async function deleteReceipt(id) {
+  const r = allReceipts.find(x => x.id === id);
+  if (!r) return;
+  if (
+    !confirm(
+      'Delete the receipt for ' +
+        (r.customerName || r.customerEmail) +
+        ' (' +
+        kes(r.amount) +
+        ' on ' +
+        fmtDate(r.date) +
+        ')? Its file is deleted too, and the revenue is removed from your figures.'
+    )
+  )
+    return;
+  if (!DEMO) {
+    const res = await fetch('/api/admin/receipts/' + encodeURIComponent(id), {
+      method: 'DELETE',
+      headers: headers()
+    });
+    if (!res.ok) {
+      const d = await res.json().catch(() => ({}));
+      alert(d.error || 'Could not delete that receipt.');
+      return;
+    }
+  }
+  allReceipts = allReceipts.filter(x => x.id !== id);
+  if (rcEditing === id) resetReceiptForm(true);
+  renderMetrics();
+}
+
+/* ==========================================================================
+   Excel export. A small built-in .xlsx writer, so no outside library is needed.
+   An .xlsx file is a ZIP of XML files; zipStore() packs them, buildXlsx() writes them.
+   ========================================================================== */
+
+/** Lookup table for the CRC-32 checksum that every ZIP entry must carry. */
+const CRC_T = (() => {
+  const t = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+    t[n] = c >>> 0;
+  }
+  return t;
+})();
+
+/** CRC-32 checksum of a byte array. */
+function crc32(bytes) {
+  let c = 0xffffffff;
+  for (let i = 0; i < bytes.length; i++) c = CRC_T[(c ^ bytes[i]) & 255] ^ (c >>> 8);
+  return (c ^ 0xffffffff) >>> 0;
+}
+
+/**
+ * Packs files into a ZIP archive without compression ("stored"), which Excel accepts.
+ * files: [{ name: 'xl/workbook.xml', data: Uint8Array }]. Returns a Blob ready to download.
+ * Layout: for each file a local header + name + data, then the central directory, then an end record.
+ */
+function zipStore(files) {
+  const encoder = new TextEncoder();
+  const parts = [];
+  const centralDirectory = [];
+  const now = new Date();
+  let offset = 0;
+  // ZIP stores time and date as packed 16-bit numbers (MS-DOS format).
+  const dosTime = (now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() >> 1);
+  const dosDate = ((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate();
+
+  for (const file of files) {
+    const name = encoder.encode(file.name);
+    const crc = crc32(file.data);
+    const size = file.data.length;
+
+    // Local file header (30 bytes), followed by the file name and the data itself.
+    const local = new DataView(new ArrayBuffer(30));
+    local.setUint32(0, 0x04034b50, true); // signature
+    local.setUint16(4, 20, true); // version needed to extract
+    local.setUint16(6, 0x0800, true); // flags: file names are UTF-8
+    local.setUint16(10, dosTime, true);
+    local.setUint16(12, dosDate, true);
+    local.setUint32(14, crc, true);
+    local.setUint32(18, size, true); // compressed size
+    local.setUint32(22, size, true); // uncompressed size (same, nothing is compressed)
+    local.setUint16(26, name.length, true);
+    parts.push(new Uint8Array(local.buffer), name, file.data);
+
+    // Matching entry (46 bytes) for the central directory at the end of the archive.
+    const entry = new DataView(new ArrayBuffer(46));
+    entry.setUint32(0, 0x02014b50, true); // signature
+    entry.setUint16(4, 20, true); // version made by
+    entry.setUint16(6, 20, true); // version needed to extract
+    entry.setUint16(8, 0x0800, true);
+    entry.setUint16(12, dosTime, true);
+    entry.setUint16(14, dosDate, true);
+    entry.setUint32(16, crc, true);
+    entry.setUint32(20, size, true);
+    entry.setUint32(24, size, true);
+    entry.setUint16(28, name.length, true);
+    entry.setUint32(42, offset, true); // where this file's local header starts
+    centralDirectory.push(new Uint8Array(entry.buffer), name);
+
+    offset += 30 + name.length + size;
+  }
+
+  // End-of-central-directory record: how many files there are and where the directory starts.
+  const directorySize = centralDirectory.reduce((sum, p) => sum + p.length, 0);
+  const end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true);
+  end.setUint16(8, files.length, true);
+  end.setUint16(10, files.length, true);
+  end.setUint32(12, directorySize, true);
+  end.setUint32(16, offset, true);
+
+  return new Blob([...parts, ...centralDirectory, new Uint8Array(end.buffer)], {
+    type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+  });
+}
+
+/** Escapes text for use inside XML, and drops control characters that XML forbids. */
+const xe = s =>
+  String(s)
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g, '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+
+/** Column number to Excel letters: 0 is A, 25 is Z, 26 is AA. */
+const colName = i => {
+  let name = '';
+  i++;
+  while (i > 0) {
+    const rest = (i - 1) % 26;
+    name = String.fromCharCode(65 + rest) + name;
+    i = Math.floor((i - 1) / 26);
+  }
+  return name;
+};
+
+const XML_HEADER = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+const NS_MAIN = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+const NS_REL = 'http://schemas.openxmlformats.org/package/2006/relationships';
+const NS_OFFICE_REL = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+
+/**
+ * Cell styles. A cell asks for one of these by its number (the "s" field in the sheet data).
+ *   0 plain            1 header (white on dark)   2 money 1,234.50       3 date yyyy-mm-dd
+ *   4 percent 12.5%    5 bold                     6 bold money, top rule  7 title (large, bold)
+ *   8 whole number     9 bold whole number, rule  10 wrapped text         11 bold percent, rule
+ */
+const STYLES_XML = [
+  XML_HEADER,
+  `<styleSheet xmlns="${NS_MAIN}">`,
+  // Custom number formats
+  '<numFmts count="4">',
+  '<numFmt numFmtId="164" formatCode="#,##0.00"/>',
+  '<numFmt numFmtId="165" formatCode="yyyy\\-mm\\-dd"/>',
+  '<numFmt numFmtId="166" formatCode="0.0%"/>',
+  '<numFmt numFmtId="167" formatCode="#,##0"/>',
+  '</numFmts>',
+  // Fonts: 0 normal, 1 bold white (headers), 2 bold, 3 large bold (title)
+  '<fonts count="4">',
+  '<font><sz val="11"/><name val="Calibri"/></font>',
+  '<font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font>',
+  '<font><b/><sz val="11"/><name val="Calibri"/></font>',
+  '<font><b/><sz val="16"/><name val="Calibri"/></font>',
+  '</fonts>',
+  // Fills: 0 and 1 are reserved by Excel, 2 is the dark header colour
+  '<fills count="3">',
+  '<fill><patternFill patternType="none"/></fill>',
+  '<fill><patternFill patternType="gray125"/></fill>',
+  '<fill><patternFill patternType="solid"><fgColor rgb="FF17122F"/><bgColor indexed="64"/></patternFill></fill>',
+  '</fills>',
+  // Borders: 0 none, 1 thin line on top (used above total rows)
+  '<borders count="2">',
+  '<border><left/><right/><top/><bottom/><diagonal/></border>',
+  '<border><left/><right/><top style="thin"><color auto="1"/></top><bottom/><diagonal/></border>',
+  '</borders>',
+  '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>',
+  // The styles themselves, in the numbered order described above
+  '<cellXfs count="12">',
+  '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>',
+  '<xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>',
+  '<xf numFmtId="164" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>',
+  '<xf numFmtId="165" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyAlignment="1"><alignment horizontal="left"/></xf>',
+  '<xf numFmtId="166" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>',
+  '<xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/>',
+  '<xf numFmtId="164" fontId="2" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyBorder="1"/>',
+  '<xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyFont="1"/>',
+  '<xf numFmtId="167" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>',
+  '<xf numFmtId="167" fontId="2" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyBorder="1"/>',
+  '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>',
+  '<xf numFmtId="166" fontId="2" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyBorder="1"/>',
+  '</cellXfs>',
+  '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>',
+  '</styleSheet>'
+].join('');
+
+/**
+ * XML for one worksheet.
+ * sheet = { name, rows, cols?, freeze?, filter?, rowH? }
+ *   rows    array of rows; a cell is empty, a plain text/number, or { v: value, s: styleId, f: 'formula' }
+ *   cols    column widths, in characters
+ *   freeze  number of top rows to keep visible while scrolling
+ *   filter  cell range that gets Excel's filter buttons, e.g. 'A1:L40'
+ */
+function sheetXml(sheet) {
+  const rows = sheet.rows
+    .map((row, rowIndex) => {
+      const cells = row
+        .map((cell, colIndex) => {
+          if (cell == null || cell === '') return '';
+          const ref = colName(colIndex) + (rowIndex + 1);
+          const o = typeof cell === 'object' ? cell : { v: cell };
+          const style = o.s ? ` s="${o.s}"` : '';
+          if (o.f == null && (o.v == null || o.v === '')) return '';
+          // Formula: Excel recalculates on opening, the stored <v> is only what viewers show first.
+          if (o.f != null) return `<c r="${ref}"${style}><f>${xe(o.f)}</f><v>${Number(o.v) || 0}</v></c>`;
+          if (typeof o.v === 'number' && isFinite(o.v)) return `<c r="${ref}"${style}><v>${o.v}</v></c>`;
+          // Text is stored inline. Text that starts with = + - or @ stays text and is never run as a formula.
+          return `<c r="${ref}"${style} t="inlineStr"><is><t xml:space="preserve">${xe(o.v)}</t></is></c>`;
+        })
+        .join('');
+      const height =
+        sheet.rowH && sheet.rowH[rowIndex] ? ` ht="${sheet.rowH[rowIndex]}" customHeight="1"` : '';
+      return `<row r="${rowIndex + 1}"${height}>${cells}</row>`;
+    })
+    .join('');
+
+  const cols = sheet.cols
+    ? '<cols>' +
+      sheet.cols.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join('') +
+      '</cols>'
+    : '';
+  const view = sheet.freeze
+    ? `<sheetViews><sheetView workbookViewId="0"><pane ySplit="${sheet.freeze}" topLeftCell="A${sheet.freeze + 1}" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>`
+    : '<sheetViews><sheetView workbookViewId="0"/></sheetViews>';
+  const filter = sheet.filter ? `<autoFilter ref="${sheet.filter}"/>` : '';
+
+  // The order of these elements is fixed by the file format.
+  return [
+    XML_HEADER,
+    `<worksheet xmlns="${NS_MAIN}">`,
+    view,
+    '<sheetFormatPr defaultRowHeight="15"/>',
+    cols,
+    `<sheetData>${rows}</sheetData>`,
+    filter,
+    '</worksheet>'
+  ].join('');
+}
+
+/** Builds the whole workbook (all the XML parts, zipped) and returns it as a downloadable Blob. */
+function buildXlsx(sheets) {
+  const encoder = new TextEncoder();
+  const part = (name, text) => ({ name, data: encoder.encode(text) });
+  const sheetFiles = sheets.map((s, i) => part(`xl/worksheets/sheet${i + 1}.xml`, sheetXml(s)));
+
+  // Tells Excel what kind of file each part of the package is.
+  const contentTypes = [
+    XML_HEADER,
+    '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">',
+    '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>',
+    '<Default Extension="xml" ContentType="application/xml"/>',
+    '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>',
+    '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>',
+    ...sheets.map(
+      (s, i) =>
+        `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`
+    ),
+    '</Types>'
+  ].join('');
+
+  // Points Excel at the workbook, which is the entry point of the package.
+  const rootRels = [
+    XML_HEADER,
+    `<Relationships xmlns="${NS_REL}">`,
+    `<Relationship Id="rId1" Type="${NS_OFFICE_REL}/officeDocument" Target="xl/workbook.xml"/>`,
+    '</Relationships>'
+  ].join('');
+
+  // The workbook lists the sheets. fullCalcOnLoad makes Excel recalculate every formula when it opens.
+  const workbook = [
+    XML_HEADER,
+    `<workbook xmlns="${NS_MAIN}" xmlns:r="${NS_OFFICE_REL}">`,
+    '<bookViews><workbookView/></bookViews>',
+    '<sheets>',
+    ...sheets.map((s, i) => `<sheet name="${xe(s.name)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`),
+    '</sheets>',
+    '<calcPr calcId="191029" fullCalcOnLoad="1"/>',
+    '</workbook>'
+  ].join('');
+
+  // Links the workbook to each sheet file and to the styles file.
+  const workbookRels = [
+    XML_HEADER,
+    `<Relationships xmlns="${NS_REL}">`,
+    ...sheets.map(
+      (s, i) =>
+        `<Relationship Id="rId${i + 1}" Type="${NS_OFFICE_REL}/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`
+    ),
+    `<Relationship Id="rId${sheets.length + 1}" Type="${NS_OFFICE_REL}/styles" Target="styles.xml"/>`,
+    '</Relationships>'
+  ].join('');
+
+  return zipStore([
+    part('[Content_Types].xml', contentTypes),
+    part('_rels/.rels', rootRels),
+    part('xl/workbook.xml', workbook),
+    part('xl/_rels/workbook.xml.rels', workbookRels),
+    part('xl/styles.xml', STYLES_XML),
+    ...sheetFiles
+  ]);
+}
+
+/** A calendar date (YYYY-MM-DD) as the number Excel uses for dates: days since 30 Dec 1899. */
+const serial = s => {
+  const [y, m, d] = s.split('-').map(Number);
+  return Date.UTC(y, m - 1, d) / 864e5 + 25569;
+};
+
+/** A row of header cells (style 1). */
+const H = (...titles) => titles.map(title => ({ v: title, s: 1 }));
+
+/* ----- building the workbook from the current period ----- */
+
+/** Summary sheet: headline measures. Revenue, count and average are live formulas over the Receipts sheet. */
+function summarySheet(a, receiptCount, period) {
+  const s = a.stats;
+  const lastRow = receiptCount + 1; // row 1 is the header, so the data ends on this row of the Receipts sheet
+  const bestMonth = a.months.length ? [...a.months].sort((x, y) => y.rev - x.rev)[0] : null;
+  const topCustomer = [...a.customers].sort((x, y) => y.total - x.total)[0];
+  return {
+    name: 'Summary',
+    cols: [34, 44],
+    rows: [
+      [{ v: 'ApexSolutions business metrics', s: 7 }],
+      [{ v: 'Period', s: 5 }, period],
+      [{ v: 'Generated', s: 5 }, new Date().toLocaleString('en-GB')],
+      [{ v: 'Source', s: 5 }, 'Receipts recorded in the admin dashboard. All amounts in KES.'],
+      [],
+      H('Measure', 'Value'),
+      // Rows 7 and 8 below are referred to by the average formula, so keep their order.
+      ['Total revenue (KES)', { v: s.total, f: `SUM(Receipts!I2:I${lastRow})`, s: 2 }],
+      ['Receipts', { v: receiptCount, f: `COUNT(Receipts!I2:I${lastRow})`, s: 8 }],
+      ['Average receipt (KES)', { v: s.avg, f: 'IF(B8=0,0,B7/B8)', s: 2 }],
+      ['Paying customers', { v: s.paying, s: 8 }],
+      ['New customers (first ever payment in this period)', { v: a.newCust, s: 8 }],
+      ['Repeat customers (2 or more receipts)', { v: a.repeatCust, s: 8 }],
+      ['Repeat customer rate', { v: pct(a.repeatCust, s.paying), s: 4 }],
+      ['Best month', bestMonth && bestMonth.rev ? monthLabel(bestMonth.ym) + ' (' + kes(bestMonth.rev) + ')' : ''],
+      ['Top customer', topCustomer ? topCustomer.name + ' (' + kes(topCustomer.total) + ')' : '']
+    ]
+  };
+}
+
+/** Receipts sheet: one row per receipt, oldest first, with a total row under the data. */
+function receiptsSheet(list, total) {
+  const lastRow = list.length + 1;
+  const rows = [
+    H(
+      'Date',
+      'Receipt no.',
+      'Customer',
+      'Email',
+      'Phone',
+      'Service',
+      'Payment method',
+      'Payment reference',
+      'Amount (KES)',
+      'Notes',
+      'Receipt file',
+      'Recorded on'
+    ),
+    ...list.map(r => [
+      { v: serial(r.date), s: 3 },
+      r.receiptNo,
+      r.customerName || r.customerEmail,
+      r.customerEmail,
+      r.customerPhone,
+      r.service,
+      r.method,
+      r.ref,
+      { v: r.amount, s: 2 },
+      { v: r.notes, s: 10 },
+      r.fileName,
+      r.createdAt ? { v: serial(String(r.createdAt).slice(0, 10)), s: 3 } : ''
+    ])
+  ];
+  // The amount column is I, which the Summary formulas also rely on.
+  rows.push(['', { v: 'Total', s: 5 }, '', '', '', '', '', '', { v: total, f: `SUM(I2:I${lastRow})`, s: 6 }]);
+  return {
+    name: 'Receipts',
+    cols: [13, 14, 26, 28, 18, 32, 16, 18, 16, 36, 26, 18],
+    freeze: 1,
+    filter: `A1:L${lastRow}`, // filter buttons cover the data only, not the total row
+    rows
+  };
+}
+
+/** Customers sheet: the customer analysis table, biggest payer first. */
+function customersSheet(customers, total) {
+  const sorted = [...customers].sort((x, y) => y.total - x.total);
+  const lastRow = sorted.length + 1;
+  const rows = [
+    H(
+      'Customer',
+      'Email',
+      'Phone',
+      'Receipts',
+      'Total paid (KES)',
+      'Average receipt (KES)',
+      'Share of revenue',
+      'First payment',
+      'Last payment',
+      'Main service',
+      'Type'
+    ),
+    ...sorted.map(c => [
+      c.name,
+      c.email,
+      c.phone,
+      { v: c.count, s: 8 },
+      { v: c.total, s: 2 },
+      { v: c.avg, s: 2 },
+      { v: pct(c.total, total), s: 4 },
+      { v: serial(c.first), s: 3 },
+      { v: serial(c.last), s: 3 },
+      c.mainService,
+      c.repeat ? 'Repeat' : 'One-time'
+    ])
+  ];
+  rows.push([
+    { v: sorted.length + ' customers', s: 5 },
+    '',
+    '',
+    { v: sorted.reduce((sum, c) => sum + c.count, 0), f: `SUM(D2:D${lastRow})`, s: 9 },
+    { v: total, f: `SUM(E2:E${lastRow})`, s: 6 },
+    '',
+    { v: sorted.length ? 1 : 0, f: `SUM(G2:G${lastRow})`, s: 11 }
+  ]);
+  return { name: 'Customers', cols: [28, 28, 18, 10, 16, 16, 12, 13, 13, 32, 11], freeze: 1, filter: `A1:K${lastRow}`, rows };
+}
+
+/** Monthly revenue sheet, oldest month first. */
+function monthlySheet(months, receiptCount, total) {
+  const lastRow = months.length + 1;
+  const rows = [
+    H('Month', 'Receipts', 'Revenue (KES)', 'Paying customers', 'Average receipt (KES)'),
+    ...months.map(m => [
+      monthLabel(m.ym),
+      { v: m.count, s: 8 },
+      { v: m.rev, s: 2 },
+      { v: m.customers, s: 8 },
+      { v: m.count ? money2(m.rev / m.count) : 0, s: 2 }
+    ])
+  ];
+  rows.push([
+    { v: 'Total', s: 5 },
+    { v: receiptCount, f: `SUM(B2:B${lastRow})`, s: 9 },
+    { v: total, f: `SUM(C2:C${lastRow})`, s: 6 }
+  ]);
+  return { name: 'Monthly revenue', cols: [14, 10, 18, 18, 20], freeze: 1, rows };
+}
+
+/** "By service" and "By payment method" sheets share this layout. `groups` comes from sumBy(). */
+function groupSheet(name, firstHeader, groups, receiptCount, total) {
+  const lastRow = groups.length + 1;
+  const rows = [
+    H(firstHeader, 'Receipts', 'Revenue (KES)', 'Share of revenue'),
+    ...groups.map(g => [g.name, { v: g.count, s: 8 }, { v: g.rev, s: 2 }, { v: pct(g.rev, total), s: 4 }])
+  ];
+  rows.push([
+    { v: 'Total', s: 5 },
+    { v: receiptCount, f: `SUM(B2:B${lastRow})`, s: 9 },
+    { v: total, f: `SUM(C2:C${lastRow})`, s: 6 },
+    { v: groups.length ? 1 : 0, f: `SUM(D2:D${lastRow})`, s: 11 }
+  ]);
+  return { name, cols: [34, 10, 18, 14], freeze: 1, rows };
+}
+
+/** The "Export to Excel" button: builds the workbook for the chosen period and downloads it. */
+function exportExcel() {
+  const a = analyse();
+  if (!a.list.length) {
+    $('#mNote').textContent =
+      'There are no receipts in ' + periodWords(a.range) + ' to export. Pick another period or upload a receipt first.';
+    $('#mNote').classList.remove('hidden');
+    return;
+  }
+  // Oldest first reads best in a spreadsheet; ties keep the order they were recorded in.
+  const list = [...a.list].sort(
+    (x, y) => x.date.localeCompare(y.date) || String(x.createdAt).localeCompare(String(y.createdAt))
+  );
+  const total = a.stats.total;
+
+  // Human wording for the period on the Summary sheet, e.g. "Last 30 days (15 Nov 2026 to 13 Dec 2026)".
+  const today = fmtDate(todayStr());
+  let period;
+  if (a.range.key === 'custom') period = a.range.label;
+  else if (a.range.key === 'all') period = 'All time, up to ' + today;
+  else period = `${a.range.label} (${a.range.from ? fmtDate(a.range.from) : 'start'} to ${a.range.to ? fmtDate(a.range.to) : today})`;
+
+  const blob = buildXlsx([
+    summarySheet(a, list.length, period),
+    customersSheet(a.customers, total),
+    receiptsSheet(list, total),
+    monthlySheet(a.months, list.length, total),
+    groupSheet('By service', 'Service', a.services, list.length, total),
+    groupSheet('By payment method', 'Payment method', a.methods, list.length, total)
+  ]);
+
+  // Download through a temporary link, then release the file from memory.
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = 'apexsolutions-business-metrics-' + todayStr() + '.xlsx';
+  document.body.appendChild(link);
+  link.click();
+  setTimeout(() => {
+    URL.revokeObjectURL(link.href);
+    link.remove();
+  }, 1500);
+}
+
+/* ==========================================================================
+   Wiring: connects the buttons and inputs on the page to the functions above
+   ========================================================================== */
+
+// Changing the period or the search starts again from the first 50 receipts.
+['#mRange', '#mFrom', '#mTo'].forEach(s =>
+  $(s).addEventListener('change', () => {
+    rcShown = 50;
+    renderMetrics();
+  })
+);
+$('#mSort').addEventListener('change', renderMetrics);
+$('#mSearch').addEventListener('input', () => {
+  rcShown = 50;
+  renderMetrics();
+});
+// Toolbar buttons.
+$('#mRefresh').onclick = loadReceipts;
+$('#mExport').onclick = exportExcel;
+$('#mUploadJump').onclick = () => {
+  $('#rcPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  setTimeout(() => $('#rcName').focus({ preventScroll: true }), 400);
+};
+// Receipts list and form.
+$('#rcMore').onclick = () => {
+  rcShown += 50;
+  renderMetrics();
+};
+$('#rcForm').addEventListener('submit', submitReceipt);
+$('#rcCancel').onclick = () => resetReceiptForm(true);
+$('#rcLead').addEventListener('change', e => {
+  if (e.target.value) pickLead(e.target.value);
+});
+$('#rcFile').addEventListener('change', e => {
+  const f = e.target.files[0],
+    err = checkFile(f);
+  if (err) {
+    msg('#rcMsg', err, false);
+    e.target.value = '';
+    setFileUi(null);
+    return;
+  }
+  setFileUi(f);
+});
+// Drag and drop a receipt file onto the drop area.
+const drop = $('#rcDrop');
+['dragenter', 'dragover'].forEach(ev =>
+  drop.addEventListener(ev, e => {
+    e.preventDefault();
+    drop.classList.add('over');
+  })
+);
+['dragleave', 'drop'].forEach(ev =>
+  drop.addEventListener(ev, e => {
+    e.preventDefault();
+    drop.classList.remove('over');
+  })
+);
+drop.addEventListener('drop', e => {
+  const f = e.dataTransfer && e.dataTransfer.files[0];
+  if (!f) return;
+  const err = checkFile(f);
+  if (err) {
+    msg('#rcMsg', err, false);
+    return;
+  }
+  const dt = new DataTransfer();
+  dt.items.add(f);
+  $('#rcFile').files = dt.files;
+  setFileUi(f);
+});
+// One click handler for the buttons that tables create later (Edit, Delete, customer names, Add receipt).
+$('#view-metrics').addEventListener('click', e => {
+  const ed = e.target.closest('[data-rcedit]'),
+    del = e.target.closest('[data-rcdel]'),
+    cn = e.target.closest('[data-cust]'),
+    pf = e.target.closest('[data-rcprefill]');
+  if (ed) editReceipt(ed.dataset.rcedit);
+  else if (del) deleteReceipt(del.dataset.rcdel);
+  else if (cn) {
+    $('#mSearch').value = cn.dataset.cust;
+    rcShown = 50;
+    renderMetrics();
+    $('#rcTable').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  } else if (pf) {
+    resetReceiptForm(true);
+    fillLeadSelect(pf.dataset.rcprefill);
+    $('#rcLead').value = pf.dataset.rcprefill;
+    pickLead(pf.dataset.rcprefill);
+    $('#rcPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setTimeout(() => $('#rcAmount').focus({ preventScroll: true }), 400);
+  }
+});
+
+/* ---------- start ---------- */
+$('#quoteLink').value=(DEMO?'https://apexsolutions.co.ke':location.origin.replace('://admin.','://'))+'/quote';
+if(DEMO)$('#demoBanner').classList.remove('hidden');
+loadMe();load();loadLeads();
+</script>
+</body>
+</html>
