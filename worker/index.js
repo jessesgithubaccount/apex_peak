@@ -1,4 +1,5 @@
 import { adminSession, handleAdminAuth, loginPage } from "./admin-auth.js";
+import { SITE, siteOrigin, isCanonicalHost, SERVICE_PAGES, findServicePage, renderServicePage, renderServicesHub, renderHomePrerender, renderHomeLinks, HOME_CSS, homeSchema, projectSchema, robotsTxt, sitemapXml, llmsTxt } from "./seo.js";
 import { handleCourseAdmin, handleCoursePublic, purgeRemovedCourses, isCourseCover } from "./course-lessons.js";
 const JSON_HEADERS = { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" };
 const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: JSON_HEADERS });
@@ -573,11 +574,25 @@ function cleanSiteValue(key, v) {
   throw new HttpError("Unknown content type.");
 }
 const escHtml = (v) => String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+// Services/courses shown in SEO output: the admin-managed lists, or the shipped defaults when none were saved yet.
+async function seoData(env, url, request) {
+  const site = await readSite(env);
+  let defaults = {};
+  if (!Array.isArray(site.services) || !site.services.length || !Array.isArray(site.courses)) {
+    try { const r = await serveAsset(new Request(new URL("/site-defaults.json", url), request), env); if (r.ok) defaults = await r.json(); } catch {}
+  }
+  const services = Array.isArray(site.services) && site.services.length ? site.services : (defaults.services || []);
+  const courses = Array.isArray(site.courses) ? site.courses : (defaults.courses || []);
+  let projects = [];
+  try { projects = await listProjects(env); } catch (error) { console.error("projects unavailable for SEO:", error?.message || error); }
+  return { site, services, courses, projects };
+}
 async function renderSitePage(request, env, url, { edit = false } = {}) {
   const response = await serveAsset(new Request(new URL("/legacy.html", url), request), env);
   if (!response.ok) return response;
   let html = await response.text();
-  const site = await readSite(env);
+  const { site, services: seoServices, courses: seoCourses, projects: seoProjects } = await seoData(env, url, request);
+  const origin = siteOrigin(env);
   const data = JSON.stringify(site).replace(/</g, "\\u003c").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
   html = html.replace("<head>", () => `<head><script>window.__SITE=${data};</script>`);
   const t = site.titles || {};
@@ -587,15 +602,21 @@ async function renderSitePage(request, env, url, { edit = false } = {}) {
     .replace(/<meta property="og:description" content="[^"]*">/, () => `<meta property="og:description" content="${escHtml(t.description)}">`);
   const scripts = '<script src="/site-content.js"></script>' + (edit ? '<script src="/site-editor.js"></script>' : "");
   if (!edit) {
-    const ogImage = `${url.origin}/og-image.png`;
-    html = html.replace("</head>", () => `<link rel="canonical" href="${url.origin}/"></head>`);
+    const ogImage = `${origin}/og-image.png`;
+    const pageTitle = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || "ApexSolutions";
+    const pageDesc = (html.match(/<meta name="description" content="([^"]*)">/) || [])[1] || "";
+    // Rich structured data replaces the single static JSON-LD block (organisation, services catalogue, website).
+    html = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, () => `<script type="application/ld+json">${JSON.stringify(homeSchema(origin, seoServices)).replace(/</g, "\\u003c")}</script>`);
+    html = html.replace("</head>", () => `<link rel="canonical" href="${origin}/"><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"><meta property="og:url" content="${origin}/"><meta name="twitter:title" content="${pageTitle}"><meta name="twitter:description" content="${pageDesc}">${HOME_CSS}</head>`);
+    // Crawler-readable copy: most AI crawlers do not run JavaScript. React replaces this block on load.
+    html = html.replace('<div id="root"></div>', () => `<div id="root">${renderHomePrerender(origin, seoServices, seoProjects, seoCourses)}</div>`);
     html = html.replace(/<meta property="og:image" content="[^"]*">/, () =>
       `<meta property="og:image" content="${ogImage}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">` +
       `<meta property="og:image:alt" content="ApexSolutions: websites, business systems and cloud services in Nairobi, Kenya"><meta name="twitter:image" content="${ogImage}">`);
   }
   const headers = { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache" };
-  if (edit) headers["x-robots-tag"] = "noindex, nofollow";
-  return new Response(html.replace("</body>", () => scripts + "</body>"), { status: response.status, headers });
+  if (edit || !isCanonicalHost(url, origin)) headers["x-robots-tag"] = "noindex, nofollow";
+  return new Response(html.replace("</body>", () => scripts + (edit ? "" : renderHomeLinks()) + "</body>"), { status: response.status, headers });
 }
 const LEAD_FIELDS = ["firstName","lastName","email","phone","whatsappNumber","phoneOnWhatsapp","location","service","message","step","stepIndex","consentFollowup"];
 function cleanLead(input) {
@@ -1003,12 +1024,13 @@ async function handle(request, env) {
     if (path.startsWith("/api/projects") && !["GET","HEAD"].includes(request.method)) return responseError("Method not allowed. Projects are managed from /admin.", 405);
     if (path === "/robots.txt" && request.method === "GET") {
       if (isAdminHost) return new Response(`User-agent: *\nDisallow: /\n`, { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=3600" } });
-      return new Response(`User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /account\nSitemap: ${url.origin}/sitemap.xml\n`, { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=3600" } });
+      // Non-canonical hosts (e.g. *.workers.dev) must not be indexed as duplicates of the real site.
+      if (!isCanonicalHost(url, siteOrigin(env)) && !isDevLocal) return new Response(`User-agent: *\nDisallow: /\n`, { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=3600" } });
+      return new Response(robotsTxt(siteOrigin(env)), { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=3600" } });
     }
     if (path === "/sitemap.xml" && request.method === "GET") {
       const { results = [] } = await env.DB.prepare("SELECT slug, created_at FROM projects ORDER BY featured DESC, created_at DESC").all();
-      const entries = [`<url><loc>${url.origin}/</loc></url>`, ...results.map(p => `<url><loc>${url.origin}/project/${encodeURIComponent(p.slug)}</loc>${p.created_at ? `<lastmod>${new Date(p.created_at).toISOString()}</lastmod>` : ""}</url>`)];
-      return new Response(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${entries.join("")}</urlset>`, { headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=300" } });
+      return new Response(sitemapXml(siteOrigin(env), results), { headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=300" } });
     }
     if (path.startsWith("/project/") && request.method === "GET") {
       const slug = decodeURIComponent(path.slice("/project/".length));
@@ -1017,12 +1039,17 @@ async function handle(request, env) {
       const response = await htmlAsset("/project.html", env, request);
       if (!response.ok) return response;
       let html = await response.text();
-      const canonical = `${url.origin}/project/${encodeURIComponent(project.slug)}`;
+      const canonical = `${siteOrigin(env)}/project/${encodeURIComponent(project.slug)}`;
       const description = (project.description || `ApexSolutions project case study: ${project.title}`).slice(0, 300);
-      const image = project.images?.[0] ? `${url.origin}${project.images[0]}` : `${url.origin}/og-image.png`;
+      const image = project.images?.[0] ? `${siteOrigin(env)}${project.images[0]}` : `${siteOrigin(env)}/og-image.png`;
       const metadata = `<title>${htmlEscape(project.title)} · ApexSolutions</title><meta name="description" content="${htmlEscape(description)}"><link rel="canonical" href="${htmlEscape(canonical)}"><meta property="og:title" content="${htmlEscape(project.title)} · ApexSolutions"><meta property="og:description" content="${htmlEscape(description)}"><meta property="og:url" content="${htmlEscape(canonical)}"><meta property="og:image" content="${htmlEscape(image)}">`;
-      html = html.replace(/<title>[^<]*<\/title>/, "").replace("</head>", `${metadata}</head>`);
-      return new Response(html, { status: 200, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache" } });
+      const projectLd = `<script type="application/ld+json">${JSON.stringify(projectSchema(siteOrigin(env), project, canonical)).replace(/</g, "\\u003c")}</script><meta name="robots" content="index,follow,max-image-preview:large">`;
+      html = html.replace(/<title>[^<]*<\/title>/, "").replace("</head>", `${metadata}${projectLd}</head>`);
+      // Crawler-readable heading and summary (the page script replaces this once the project data loads).
+      html = html.replace("<p>Loading project…</p>", () => `<h1>${htmlEscape(project.title)}</h1><p>${htmlEscape(description)}</p><p><a href="/services">ApexSolutions services</a> · <a href="/">Home</a></p>`);
+      const projectHeaders = { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache" };
+      if (!isCanonicalHost(url, siteOrigin(env))) projectHeaders["x-robots-tag"] = "noindex, nofollow";
+      return new Response(html, { status: 200, headers: projectHeaders });
     }
     if (path === "/quote") {
       const params = new URLSearchParams();
@@ -1064,6 +1091,18 @@ async function handle(request, env) {
     // Nothing else exists on the admin subdomain beyond what was handled above
     // (its admin API, the public read-only project API, and R2 media for thumbnails).
     if (isAdminHost) return new Response("Not found", { status: 404, headers: { "content-type": "text/plain; charset=utf-8", "x-robots-tag": "noindex, nofollow" } });
+    // SEO landing pages (server-rendered HTML so search engines and AI crawlers can read them) and llms.txt.
+    if ((request.method === "GET" || request.method === "HEAD") && (path === "/llms.txt" || path === "/services" || path === "/services/" || path.startsWith("/services/"))) {
+      const origin = siteOrigin(env);
+      const { services, projects } = await seoData(env, url, request);
+      const htmlHeaders = { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=300" };
+      if (!isCanonicalHost(url, origin)) htmlHeaders["x-robots-tag"] = "noindex, nofollow";
+      if (path === "/llms.txt") return new Response(llmsTxt(origin, services, projects), { headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=3600" } });
+      if (path === "/services" || path === "/services/") return new Response(renderServicesHub(origin, services), { headers: htmlHeaders });
+      const page = findServicePage(decodeURIComponent(path.slice("/services/".length)).replace(/\/+$/, ""));
+      if (!page) return new Response("Page not found", { status: 404, headers: { "content-type": "text/plain; charset=utf-8", "x-robots-tag": "noindex" } });
+      return new Response(renderServicePage(origin, page, services, projects), { headers: htmlHeaders });
+    }
     if (path.startsWith("/api/course/")) {
       const handled = await handleCoursePublic(request, env, path, courseDeps);
       if (handled) return handled;
