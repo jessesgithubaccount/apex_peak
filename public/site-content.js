@@ -73,10 +73,46 @@
     });
   }
 
+  /* Course cover images on the catalogue cards and course page, and the "Start learning" button for courses whose lessons are open.
+     The course pages themselves are drawn by the site's own script, so this only adds to what it draws. */
+  var courseCss = false;
+  function syncCourses() {
+    if (!Array.isArray(S.courses)) return;
+    if (!courseCss) {
+      courseCss = true;
+      var st = document.createElement("style");
+      st.textContent = ".cc-cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.has-cover>svg{display:none}.enroll.start{margin-bottom:10px;background:var(--lime);color:var(--black)}";
+      document.head.appendChild(st);
+    }
+    var byId = {}, byTitle = {};
+    S.courses.forEach(function (c) { byId[c.id] = c; byTitle[norm(c.title)] = c; });
+    [].forEach.call(document.querySelectorAll("#elGrid .cc"), function (card) {
+      var c = byId[card.getAttribute("data-id")], box = card.querySelector(".cc-img");
+      if (c && c.cover && box && !box.querySelector(".cc-cover")) {
+        box.classList.add("has-cover");
+        box.insertAdjacentHTML("afterbegin", '<img class="cc-cover" src="' + esc(c.cover) + '" alt="" loading="lazy">');
+      }
+    });
+    var page = document.getElementById("elCourse"), h = page && !page.hidden && page.querySelector(".cp-head h2");
+    var c2 = h && byTitle[norm(h.textContent)];
+    if (c2) {
+      var prev = page.querySelector(".cp-prev");
+      if (c2.cover && prev && !prev.querySelector(".cc-cover")) {
+        prev.classList.add("has-cover");
+        prev.insertAdjacentHTML("afterbegin", '<img class="cc-cover" src="' + esc(c2.cover) + '" alt="" loading="lazy">');
+      }
+      var enroll = page.querySelector(".cp-card-b .enroll");
+      if (c2.open === true && enroll && !window.__APEX_EDITOR && !page.querySelector(".enroll.start")) {
+        enroll.insertAdjacentHTML("beforebegin", '<a class="btn solid enroll start" href="/learn/' + encodeURIComponent(c2.id) + '"><span>Start learning</span></a>');
+      }
+    }
+  }
+
   var queued = false;
   function run() {
     queued = false;
     syncServices();
+    syncCourses();
     applyTexts(document.body);
   }
   function schedule() { if (!queued) { queued = true; setTimeout(run, 40); } }
@@ -85,7 +121,7 @@
 
   function start() {
     run();
-    if (Object.keys(texts).length || Array.isArray(S.services) || window.__APEX_EDITOR) {
+    if (Object.keys(texts).length || Array.isArray(S.services) || Array.isArray(S.courses) || window.__APEX_EDITOR) {
       new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true, characterData: true });
     }
   }

@@ -1,5 +1,16 @@
 # Change log
 
+## Course lessons: text, pictures, videos and quizzes (Udemy style)
+
+- **Admin → courses → Edit** now has a **Course cover image** (upload; shown on the course card and course page) and an **Open this course's lessons on the website** switch.
+- Each lecture in the curriculum has an **Edit lesson** button. A lesson is built from blocks you can put in any order: **Text**, **Heading**, **Image**, **Video** and **Quiz**. An **Add here** bar sits between every two blocks, so you can insert a picture or quiz exactly where you want it. Move blocks with the arrows.
+- **Text** supports `**bold**`, `*italic*`, links, bullet and numbered lists, quotes, `## headings` and code blocks. **Images** take a caption and alt text (JPG, PNG, WebP, GIF, up to 8 MB). **Videos** are either uploaded (MP4/WebM, up to 80 MB) or a YouTube or Vimeo link. **Quizzes** have a title, a pass mark, any number of questions, 2 to 8 answers each, single or "select all that apply", and an optional explanation.
+- Students open lessons at `/learn/<course-id>` (the course page shows a **Start learning** button): a lesson page with a course-content sidebar, previous/next, mark as complete and a progress bar. Progress is remembered in the student's browser. Quizzes are marked on the server, so the correct answers are never sent to the page until a student has checked their answers.
+- Under the hood: migration `0011_course_content.sql` (table `course_content`); new `worker/course-lessons.js`; admin API `GET/PUT /api/admin/course-content/<id>` and `PUT /api/admin/course-media?course=<id>`; public API `GET /api/course/<id>` and `POST /api/course/<id>/quiz`; uploads go to R2 under `courses/<id>/`. A lecture is now `[title, minutes, lectureId]` in the saved course (the old two-item form still works). Deleting a course removes its lessons and uploaded files when you press Save courses.
+- New admin script note: there was already a receipts `checkFile`; the course editor uses `checkCourseFile`.
+
+**To deploy:** `npx wrangler d1 migrations apply apexsolutions-db --remote`, then push to GitHub (or `npx wrangler deploy`).
+
 ## Business metrics: receipts, customer analysis and Excel export
 
 - New **business metrics** item in the Menu. Revenue is worked out from receipts you upload by hand, so the figures are exactly what you have been paid.

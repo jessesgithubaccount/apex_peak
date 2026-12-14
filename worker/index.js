@@ -1,4 +1,5 @@
 import { adminSession, handleAdminAuth, loginPage } from "./admin-auth.js";
+import { handleCourseAdmin, handleCoursePublic, purgeRemovedCourses, isCourseCover } from "./course-lessons.js";
 const JSON_HEADERS = { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" };
 const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: JSON_HEADERS });
 const now = () => new Date().toISOString();
@@ -83,7 +84,7 @@ function setupPage(message, status = 503) {
 const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
 const MAX_VIDEO_BYTES = 80 * 1024 * 1024;
 const MEDIA_CACHE_CONTROL = "public, max-age=31536000, immutable";
-const MEDIA_KEY_RE = /^projects\/[a-zA-Z0-9_-]{12,80}\/[a-zA-Z0-9._-]+$/;
+const MEDIA_KEY_RE = /^(?:projects\/[a-zA-Z0-9_-]{12,80}|courses\/[a-z0-9][a-z0-9-]{0,39})\/[a-zA-Z0-9._-]+$/;
 function responseError(message, status = 400) { return json({ error: message }, status); }
 function assetURL(key) { return "/media/" + key.split("/").map(encodeURIComponent).join("/"); }
 function mediaBucket(env) {
@@ -512,6 +513,7 @@ async function readSite(env) {
   return out;
 }
 const txt = (v, max) => String(v ?? "").replace(/\u0000/g, "").trim().slice(0, max);
+const newLectureId = () => [...crypto.getRandomValues(new Uint8Array(8))].map(x => (x % 36).toString(36)).join("");
 const slug = (v) => String(v ?? "").toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40);
 const safeLabel = (v, max) => txt(v, max).replace(/[<>"'&`]/g, "");
 const lines = (v, maxItems, maxLen) => (Array.isArray(v) ? v : []).map(x => txt(x, maxLen)).filter(Boolean).slice(0, maxItems);
@@ -547,12 +549,15 @@ function cleanSiteValue(key, v) {
     return v.slice(0, 60).map((c, i) => {
       const title = txt(c?.title, 140); if (!title) throw new HttpError(`Course ${i + 1} needs a title.`);
       let id = slug(c?.id) || slug(title) || `course-${i + 1}`; while (seen.has(id)) id += "-2"; seen.add(id);
+      const lectureIds = new Set();
       const sections = (Array.isArray(c?.sections) ? c.sections : []).slice(0, 30).map(sec => {
         const st = txt(Array.isArray(sec) ? sec[0] : sec?.title, 140);
         const rows = (Array.isArray(sec) ? sec[1] : sec?.lectures) || [];
         const lec = (Array.isArray(rows) ? rows : []).slice(0, 60).map(l => {
           const lt = txt(Array.isArray(l) ? l[0] : l?.title, 180), mins = Math.round(Number(Array.isArray(l) ? l[1] : l?.minutes));
-          return lt ? [lt, mins >= 1 && mins <= 600 ? mins : 5] : null;
+          // Third item is the lecture's id: it links the lecture to its lesson blocks in course_content.
+          let lid = String(Array.isArray(l) ? l[2] : l?.id || ""); if (!/^[a-z0-9]{4,24}$/.test(lid) || lectureIds.has(lid)) lid = newLectureId(); lectureIds.add(lid);
+          return lt ? [lt, mins >= 1 && mins <= 600 ? mins : 5, lid] : null;
         }).filter(Boolean);
         return st ? [st, lec] : null;
       }).filter(Boolean);
@@ -560,7 +565,8 @@ function cleanSiteValue(key, v) {
         id, cat: safeLabel(c?.cat, 40) || "General", tone: ["", "b", "c"].includes(c?.tone) ? c.tone : "",
         art: COURSE_ART.includes(c?.art) ? c.art : "biz", level: safeLabel(c?.level, 30) || "Beginner", title,
         sub: txt(c?.sub, 500), learn: lines(c?.learn, 20, 220), reqs: lines(c?.reqs, 20, 220),
-        desc: lines(c?.desc, 12, 2000), who: lines(c?.who, 20, 220), sections
+        desc: lines(c?.desc, 12, 2000), who: lines(c?.who, 20, 220), sections,
+        cover: isCourseCover(c?.cover, id), open: c?.open === true
       };
     });
   }
@@ -831,6 +837,7 @@ async function htmlAsset(path, env, request) {
 // public site keeps the root domain. Both are added as Custom Domains on this same Worker
 // (see wrangler.jsonc "routes"), so one deployment serves both hostnames.
 const ADMIN_HOST_DEFAULT = "admin.apexsolutions.co.ke";
+const courseDeps = { json, HttpError, now, mediaBucket, assetURL, randomToken, readSite, rateLimit, clientIP, digest, MAX_IMAGE_BYTES, MAX_VIDEO_BYTES, MEDIA_CACHE_CONTROL };
 async function handle(request, env) {
   const url = new URL(request.url), path = url.pathname;
   const adminHost = String(env.ADMIN_HOST || ADMIN_HOST_DEFAULT).toLowerCase();
@@ -872,9 +879,15 @@ async function handle(request, env) {
         const encoded = JSON.stringify(value);
         if (encoded.length > 400000) return responseError("That is too much content to save at once.");
         await env.DB.prepare("INSERT INTO site_content (key,value,updated_at) VALUES (?,?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value,updated_at=excluded.updated_at").bind(key, encoded, now()).run();
+        if (key === "courses") await purgeRemovedCourses(env, value.map(c => c.id)); // lessons and files of deleted courses
         return json({ ok: true, value });
       }
       if (path === "/api/admin/uploads/video" && request.method === "PUT") return await uploadVideo(request, env, url);
+      if (path === "/api/admin/course-media" || path.startsWith("/api/admin/course-content/")) {
+        const handled = await handleCourseAdmin(request, env, path, url, courseDeps);
+        if (handled) return handled;
+        return responseError("Not found.", 404);
+      }
       if (path === "/api/admin/receipts" || path.startsWith("/api/admin/receipts/")) {
         const handled = await handleReceipts(request, env, path, admin);
         if (handled) return handled;
@@ -1051,6 +1064,19 @@ async function handle(request, env) {
     // Nothing else exists on the admin subdomain beyond what was handled above
     // (its admin API, the public read-only project API, and R2 media for thumbnails).
     if (isAdminHost) return new Response("Not found", { status: 404, headers: { "content-type": "text/plain; charset=utf-8", "x-robots-tag": "noindex, nofollow" } });
+    if (path.startsWith("/api/course/")) {
+      const handled = await handleCoursePublic(request, env, path, courseDeps);
+      if (handled) return handled;
+      return responseError("Not found.", 404);
+    }
+    // The lesson page. One static page; it reads the course id from the address (/learn/<id>) and loads /api/course/<id>.
+    if (path.startsWith("/learn/") && request.method === "GET") {
+      const response = await serveAsset(new Request(new URL("/learn.html", url), request), env);
+      const out = new Response(response.body, response);
+      out.headers.set("cache-control", "no-cache");
+      return out;
+    }
+    if (path === "/learn" && request.method === "GET") return Response.redirect(`${url.origin}/#elearning`, 302);
     if ((path === "/account" || path === "/account/") && request.method === "GET") {
       const response = await serveAsset(new Request(new URL("/account.html",url),request),env);
       const out = new Response(response.body,response);
